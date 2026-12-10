@@ -14,27 +14,38 @@ Bring HyperOS-style flexible lockscreen clocks to ColorOS 17. You get two new cl
 
 ## Quick start
 
-### Option 1: download the pre-patched APK
+This repository distributes **only the open-source patcher scripts and diffs** — no OEM APKs or proprietary fonts are hosted here. To build your own patched clock APK:
 
-Grab `KeyguardPersonalityClocks_prepatched.apk` from the [Releases](../../releases) page.
+1. **Extract your stock ColorOS 17 clock APK** from your device or ROM image:
+   `/system_ext/app/KeyguardPersonalityClocks/KeyguardPersonalityClocks.apk`
+2. **Extract the two source variable fonts** from your Xiaomi HyperOS firmware:
+   `MiSansRoundedF.ttf` and `MiSansSquareF.ttf`
+3. **Adapt the fonts** to ColorOS 17's 3-axis (`wght` + `HGHT` + `wdth`) clock format using `adapt_misans_fonts.py` (or let `misans_flex_patcher.py` invoke it automatically):
 
-### Option 2: patch your own stock APK (recommended for ROM porters)
+```bash
+python3 adapt_misans_fonts.py \
+  --rounded MiSansRoundedF.ttf \
+  --square MiSansSquareF.ttf \
+  --out-dir out/fonts
+```
 
-Use this option if your ColorOS 17 build differs from ours, or if you'd rather sign with your own key. Pull the stock app from your ROM: `/system_ext/app/KeyguardPersonalityClocks/KeyguardPersonalityClocks.apk`. Then run one command:
+4. **Patch and sign your stock APK** with `misans_flex_patcher.py`:
 
 ```bash
 python3 misans_flex_patcher.py \
   --input KeyguardPersonalityClocks.apk \
-  --misans-rounded MiSansRoundedF.ttf --misans-square MiSansSquareF.ttf \
+  --fonts-dir out/fonts \
   --build-tools ~/Android/Sdk/build-tools/36.0.0 \
   --android-jar ~/Android/Sdk/platforms/android-36/android.jar \
   --baksmali baksmali.jar --smali smali.jar \
   --out out/KeyguardPersonalityClocks_patched.apk
 ```
 
+*(You can also skip step 3 and pass `--misans-rounded MiSansRoundedF.ttf --misans-square MiSansSquareF.ttf` directly to `misans_flex_patcher.py` in a single command.)*
+
 The patcher does the following:
 
-1. Adapts the two MiSans fonts to the 3-axis ColorOS clock format. You can also run `adapt_misans_fonts.py` on its own, or pass ready-made fonts with `--fonts-dir`.
+1. Adapts (or loads from `--fonts-dir`) the two MiSans fonts in the 3-axis ColorOS clock format.
 2. Stage 0: brings a stock APK up to the MiSans-ready base (Font #4 slot, colon kerning helper and a few related fixes; see `stage0/`). This step is skipped automatically if your APK already has it.
 3. Adds a small helper class and applies 18 small code patches to the clock app.
 4. Rebuilds the APK without recompiling resources, so layouts, `resources.arsc` and native libraries stay byte-identical.
