@@ -1,0 +1,25 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1.smali
+@@ -421,6 +421,22 @@
+ 
+     iget-object v1, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1;->$this_runSceneLayoutTransition:Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;
+ 
++    invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;->getLayoutTransitionEngine()Lcom/oplus/keyguard/clock/common/layouttransition/LayoutTransitionEngine;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Lcom/oplus/keyguard/clock/common/layouttransition/LayoutTransitionEngine;->isTransitionActive()Z
++
++    move-result v3
++
++    iget-object v1, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1;->$from:Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;
++
++    iget-object v2, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1;->$to:Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;
++
++    invoke-static {v1, v2, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->onTransitionCancel(Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;Z)V
++
++    iget-object v1, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1;->$this_runSceneLayoutTransition:Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;
++
+     iget-object v2, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1;->$routeSourceScene:Lcom/oplus/keyguard/clock/digital/domain/state/Scene;
+ 
+     iget-object v3, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1;->$transitionTargetScene:Lcom/oplus/keyguard/clock/digital/domain/state/Scene;

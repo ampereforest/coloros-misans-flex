@@ -1,0 +1,15 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/ui/layouttransition/DigitalClockLayoutTransitionAssembler.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/ui/layouttransition/DigitalClockLayoutTransitionAssembler.smali
+@@ -1553,6 +1553,12 @@
+ 
+     aget v4, v1, v2
+ 
++    invoke-static {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->syncForSnapshotAndGetOffsetX(Landroid/view/View;)F
++
++    move-result v2
++
++    add-float/2addr v4, v2
++
+     const/4 v2, 0x1
+ 
+     aget v5, v1, v2

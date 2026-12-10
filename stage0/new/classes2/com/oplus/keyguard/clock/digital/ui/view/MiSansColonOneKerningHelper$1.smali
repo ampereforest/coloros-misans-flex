@@ -18,7 +18,7 @@
 
 
 # instance fields
-.field final synthetic val$cs:[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+.field final synthetic val$containers:[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
 
 .field final synthetic val$st:Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
@@ -32,9 +32,10 @@
         }
     .end annotation
 
+    .line 618
     iput-object p1, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$st:Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
-    iput-object p2, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$cs:[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+    iput-object p2, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$containers:[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -46,6 +47,17 @@
 .method public onAnimationUpdate(Landroid/animation/ValueAnimator;)V
     .registers 6
 
+    .line 621
+    iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$st:Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
+
+    iget v0, v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
+
+    if-lez v0, :cond_7
+
+    return-void
+
+    .line 622
+    :cond_7
     invoke-virtual {p1}, Landroid/animation/ValueAnimator;->getAnimatedValue()Ljava/lang/Object;
 
     move-result-object p1
@@ -56,13 +68,15 @@
 
     move-result p1
 
+    .line 623
     const/4 v0, 0x0
 
-    :goto_b
+    :goto_12
     const/4 v1, 0x5
 
-    if-ge v0, v1, :cond_39
+    if-ge v0, v1, :cond_40
 
+    .line 624
     iget-object v1, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$st:Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
     iget-object v1, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
@@ -87,29 +101,34 @@
 
     add-float/2addr v1, v2
 
+    .line 625
     iget-object v2, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$st:Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
     iget-object v2, v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
 
     aput v1, v2, v0
 
-    iget-object v2, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$cs:[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+    .line 626
+    iget-object v2, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$containers:[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
 
     aget-object v2, v2, v0
 
-    if-eqz v2, :cond_36
+    if-eqz v2, :cond_3d
 
-    iget-object v2, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$cs:[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+    .line 627
+    iget-object v2, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;->val$containers:[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
 
     aget-object v2, v2, v0
 
     invoke-virtual {v2, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->setTranslationX(F)V
 
-    :cond_36
+    .line 623
+    :cond_3d
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_b
+    goto :goto_12
 
-    :cond_39
+    .line 630
+    :cond_40
     return-void
 .end method

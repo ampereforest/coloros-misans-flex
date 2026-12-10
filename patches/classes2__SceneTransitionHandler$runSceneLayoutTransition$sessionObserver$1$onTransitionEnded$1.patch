@@ -1,0 +1,15 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionEnded$1.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionEnded$1.smali
+@@ -281,6 +281,12 @@
+ 
+     invoke-static/range {v13 .. v19}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;->updateTimeSymbolShowState$KeyguardPersonalityClocks_release$default(Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;Lcom/oplus/keyguard/clock/digital/ui/pipeline/RenderPipelineContext;Ljava/util/List;ZLcom/oplus/keyguard/clock/digital/domain/state/Scene;ILjava/lang/Object;)V
+ 
++    iget-object v1, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionEnded$1;->$from:Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;
++
++    iget-object v4, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionEnded$1;->$to:Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;
++
++    invoke-static {v1, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->onTransitionEnd(Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;)V
++
+     iget-object v1, v0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionEnded$1;->$this_runSceneLayoutTransition:Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;->getViewRoot()Lcom/oplus/keyguard/clock/digital/ui/view/ClockViewRoot;

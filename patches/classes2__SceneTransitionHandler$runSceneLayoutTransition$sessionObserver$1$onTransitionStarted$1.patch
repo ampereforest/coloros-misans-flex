@@ -1,0 +1,15 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionStarted$1.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionStarted$1.smali
+@@ -132,6 +132,12 @@
+ .method public final invoke()V
+     .registers 11
+ 
++    iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionStarted$1;->$from:Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;
++
++    iget-object v1, p0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionStarted$1;->$to:Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;
++
++    invoke-static {v0, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->onTransitionStart(Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;)V
++
+     iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionStarted$1;->$this_runSceneLayoutTransition:Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;
+ 
+     iget-boolean v1, p0, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionStarted$1;->$isUnlockOneShot:Z
