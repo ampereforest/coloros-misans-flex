@@ -1,0 +1,18 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/domain/state/ClockViewRootState.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/domain/state/ClockViewRootState.smali
+@@ -4884,6 +4884,15 @@
+     return v0
+ 
+     :cond_7a
++    invoke-static {v1, v2}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->isSameWdth(Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;)Z
++
++    move-result v3
++
++    if-nez v3, :cond_misans_wdth_eq
++
++    return v0
++
++    :cond_misans_wdth_eq
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;->getDragType()I
+ 
+     move-result v1

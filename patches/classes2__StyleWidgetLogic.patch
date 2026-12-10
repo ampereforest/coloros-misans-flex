@@ -1,0 +1,48 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic.smali
+@@ -1679,6 +1679,22 @@
+ 
+ .method private final getClockPhaseState(Lcom/oplus/keyguard/config/ClockStyle;)I
+     .registers 8
++
++    iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->ctx:Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;
++
++    invoke-interface {v0}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;->getViewState()Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;
++
++    move-result-object v0
++
++    invoke-static {p1, v0}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->resolveFormat3WidgetPhase(Lcom/oplus/keyguard/config/ClockStyle;Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;)I
++
++    move-result v0
++
++    if-ltz v0, :cond_misans_phase_stock
++
++    return v0
++
++    :cond_misans_phase_stock
+ 
+     sget-object v0, Lcom/oplus/keyguard/config/ClockStyle;->START_HORIZONTAL_SINGLE_CLOCK:Lcom/oplus/keyguard/config/ClockStyle;
+ 
+@@ -3110,6 +3126,22 @@
+ 
+     move-result-object v0
+ 
++    invoke-static {p1, v0}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->resolveFormat3WidgetPhase(Lcom/oplus/keyguard/config/ClockStyle;Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;)I
++
++    move-result v0
++
++    if-ltz v0, :cond_misans_drag_phase_stock
++
++    return v0
++
++    :cond_misans_drag_phase_stock
++
++    iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->ctx:Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;
++
++    invoke-interface {v0}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;->getViewState()Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;
++
++    move-result-object v0
++
+     invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->getKeyguardClockStyleConfig()Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;
+ 
+     move-result-object v0

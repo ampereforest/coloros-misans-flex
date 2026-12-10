@@ -1,0 +1,19 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/util/ext/StyleWidgetExKt.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/util/ext/StyleWidgetExKt.smali
+@@ -3662,6 +3662,16 @@
+ 
+     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
++    invoke-static {p1}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->resolveFormat3ClassicOverrideFromState(Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;)I
++
++    move-result v0
++
++    if-ltz v0, :cond_misans_widget_stock
++
++    return v0
++
++    :cond_misans_widget_stock
++
+     const/4 v0, 0x1
+ 
+     if-eqz p1, :cond_48

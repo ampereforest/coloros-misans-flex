@@ -1,0 +1,64 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/domain/model/logic/StyleConfigLogic.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/domain/model/logic/StyleConfigLogic.smali
+@@ -1804,6 +1804,41 @@
+     move/from16 v3, v22
+ 
+     :goto_2b7
++    iget-object v9, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleConfigLogic;->ctx:Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;
++
++    invoke-interface {v9}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;->getViewState()Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;
++
++    move-result-object v9
++
++    move-object v10, v1
++
++    move-object v11, v8
++
++    move v12, v4
++
++    move v13, v3
++
++    invoke-direct {v0}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleConfigLogic;->getPluginContext()Landroid/content/Context;
++
++    move-result-object v14
++
++    invoke-static/range {v9 .. v14}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->processHandleDrag(Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$HostHandleDragged;Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;IZLandroid/content/Context;)Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;
++
++    move-result-object v9
++
++    if-eqz v9, :cond_misans_keep_stock_drag
++
++    move-object v2, v9
++
++    invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;->getShowColon()Z
++
++    move-result v3
++
++    invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;->getPortTimeFontHeight()I
++
++    move-result v4
++
++    :cond_misans_keep_stock_drag
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$HostHandleDragged;->getDeltaX()F
+ 
+     move-result v5
+@@ -1815,6 +1850,10 @@
+     move-result v1
+ 
+     invoke-virtual {v6, v3, v1}, Lcom/oplus/keyguard/clock/digital/util/ext/DigitalClockHandleLayoutMetrics;->getHandleDragX(ZF)F
++
++    move-result v1
++
++    invoke-static {v2, v1}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->filterHandleDragX(Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;F)F
+ 
+     move-result v1
+ 
+@@ -2726,6 +2765,8 @@
+ .method public final setClockStyleConfig(Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;ZLjava/lang/String;Z)V
+     .registers 13
+ 
++    invoke-static/range {p1 .. p1}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->syncActiveFromConfig(Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;)V
++
+     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+     const/4 v4, 0x4

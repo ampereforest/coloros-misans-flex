@@ -1,0 +1,19 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/util/FontTypefaceCache.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/util/FontTypefaceCache.smali
+@@ -219,6 +219,16 @@
+     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    invoke-static {p0, p1, p2, p3}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->tryBuildMiSansTypeface(Landroid/content/Context;Ljava/lang/String;II)Landroid/graphics/Typeface;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_misans_fallback
++
++    return-object v0
++
++    :cond_misans_fallback
+ 
+     const/4 v0, 0x0
+ 

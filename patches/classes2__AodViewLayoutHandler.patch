@@ -1,0 +1,27 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/ui/pipeline/handler/AodViewLayoutHandler.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/ui/pipeline/handler/AodViewLayoutHandler.smali
+@@ -538,7 +538,7 @@
+     return-void
+ .end method
+ 
+-.method private final applyCenterVerticalLayout(Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;Lcom/oplus/keyguard/clock/digital/ui/pipeline/RenderPipelineContext;)V
++.method private final applyCenterVerticalLayout$orig(Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;Lcom/oplus/keyguard/clock/digital/ui/pipeline/RenderPipelineContext;)V
+     .registers 29
+ 
+     move-object/from16 v0, p2
+@@ -1981,3 +1981,15 @@
+ 
+     return-void
+ .end method
++
++.method private final applyCenterVerticalLayout(Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;Lcom/oplus/keyguard/clock/digital/ui/pipeline/RenderPipelineContext;)V
++    .registers 4
++
++    invoke-direct {p0, p1, p2}, Lcom/oplus/keyguard/clock/digital/ui/pipeline/handler/AodViewLayoutHandler;->applyCenterVerticalLayout$orig(Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;Lcom/oplus/keyguard/clock/digital/ui/pipeline/RenderPipelineContext;)V
++
++    const/4 v0, 0x1
++
++    invoke-static {p1, p2, v0}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->adjustVerticalClockInScene(Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;Lcom/oplus/keyguard/clock/digital/ui/pipeline/RenderPipelineContext;Z)V
++
++    return-void
++.end method

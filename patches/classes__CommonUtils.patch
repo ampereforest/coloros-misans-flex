@@ -1,0 +1,76 @@
+--- a/classes/com/oplus/keyguard/clock/common/util/CommonUtils.smali
++++ b/classes/com/oplus/keyguard/clock/common/util/CommonUtils.smali
+@@ -759,65 +759,38 @@
+ 
+ .method private static getDigitalFontsWithMiSans()[Ljava/lang/String;
+     .registers 3
+-
+-    const/16 v0, 0x9
+-
++    const/16 v0, 0xa
+     new-array v0, v0, [Ljava/lang/String;
+-
+     const/4 v1, 0x0
+-
+     const-string v2, "fonts/tunable/OPPOSans4.0.ttf"
+-
+     aput-object v2, v0, v1
+-
+     const/4 v1, 0x1
+-
+     const-string v2, "fonts/tunable/OPPODigit00.ttf"
+-
+     aput-object v2, v0, v1
+-
+     const/4 v1, 0x2
+-
+     const-string v2, "fonts/tunable/OPPOSerif.ttf"
+-
+     aput-object v2, v0, v1
+-
+     const/4 v1, 0x3
+-
+     const-string v2, "fonts/tunable/MiSansRoundedF_OPPOSans4.0.ttf"
+-
+     aput-object v2, v0, v1
+-
+     const/4 v1, 0x4
+-
++    const-string v2, "fonts/tunable/MiSansSquareF_OPPOSans4.0.ttf"
++    aput-object v2, v0, v1
++    const/4 v1, 0x5
+     const-string v2, "fonts/fixed/OPPODigit01.ttf"
+-
+     aput-object v2, v0, v1
+-
+-    const/4 v1, 0x5
+-
++    const/4 v1, 0x6
+     const-string v2, "fonts/fixed/OPPODigit06.ttf"
+-
+     aput-object v2, v0, v1
+-
+-    const/4 v1, 0x6
+-
++    const/4 v1, 0x7
+     const-string v2, "fonts/fixed/OPPODigit04.ttf"
+-
+     aput-object v2, v0, v1
+-
+-    const/4 v1, 0x7
+-
++    const/16 v1, 0x8
+     const-string v2, "fonts/fixed/OPPODigit07.ttf"
+-
+     aput-object v2, v0, v1
+-
+-    const/16 v1, 0x8
+-
++    const/16 v1, 0x9
+     const-string v2, "fonts/fixed/OPPODigit08.ttf"
+-
+     aput-object v2, v0, v1
+-
+     return-object v0
+ .end method
+ 

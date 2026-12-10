@@ -1,0 +1,41 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfigTypeAdapter.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfigTypeAdapter.smali
+@@ -134,6 +134,18 @@
+ 
+     if-eqz v2, :cond_22c
+ 
++    move-object/from16 v4, p1
++
++    invoke-static {v2, v4}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->tryReadExtraField(Ljava/lang/String;Lcom/google/gson/stream/JsonReader;)Z
++
++    move-result v29
++
++    if-eqz v29, :cond_misans_read_stock
++
++    goto :goto_74
++
++    :cond_misans_read_stock
++
+     invoke-virtual {v2}, Ljava/lang/String;->hashCode()I
+ 
+     move-result v29
+@@ -808,6 +820,8 @@
+     move v9, v1
+ 
+     invoke-direct/range {v2 .. v27}, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;-><init>(IIII[FLjava/lang/String;IIIIIIIZIIIIIZIIIIZ)V
++
++    invoke-static {v2}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->onConfigDeserialized(Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;)V
+ 
+     return-object v2
+ 
+@@ -1350,6 +1364,10 @@
+ 
+     invoke-virtual {v2, v1}, Lcom/google/gson/stream/JsonWriter;->value(Z)Lcom/google/gson/stream/JsonWriter;
+ 
++    move-object/from16 v2, p2
++
++    invoke-static {v0, v2}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->writeWdthField(Lcom/google/gson/stream/JsonWriter;Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;)V
++
+     invoke-virtual {v0}, Lcom/google/gson/stream/JsonWriter;->endObject()Lcom/google/gson/stream/JsonWriter;
+ 
+     :cond_1fb

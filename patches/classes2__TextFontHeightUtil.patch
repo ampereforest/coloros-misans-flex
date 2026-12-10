@@ -1,0 +1,20 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/util/TextFontHeightUtil.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/util/TextFontHeightUtil.smali
+@@ -74,7 +74,7 @@
+ 
+     sget-object v0, Lcom/oplus/keyguard/config/ClockStyle;->CENTER_VERTICAL_SINGLE_CLOCK:Lcom/oplus/keyguard/config/ClockStyle;
+ 
+-    const/16 v1, 0x226
++    const/16 v1, 0x352
+ 
+     invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+@@ -536,7 +536,7 @@
+     return p0
+ 
+     :cond_91
+-    const/16 p0, 0x226
++    const/16 p0, 0x352
+ 
+     return p0
+ 

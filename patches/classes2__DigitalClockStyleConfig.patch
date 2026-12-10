@@ -1,0 +1,46 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig.smali
+@@ -4,6 +4,8 @@
+ 
+ 
+ # instance fields
++.field public miSansWdth:I
++
+ .field private final dateWeekDragOffsetX:I
+ 
+ .field private final digitalClockLayoutType:I
+@@ -1198,16 +1200,18 @@
+     return v1
+ 
+     :cond_71
+-    iget-boolean p0, p0, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;->followKeyguardFont:Z
+-
+-    iget-boolean p1, p1, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;->followKeyguardFont:Z
+-
+-    if-eq p0, p1, :cond_78
++    iget-boolean v0, p0, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;->followKeyguardFont:Z
++
++    iget-boolean v2, p1, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;->followKeyguardFont:Z
++
++    if-eq v0, v2, :cond_78
+ 
+     return v1
+ 
+     :cond_78
+-    const/4 p0, 0x1
++    invoke-static {p0, p1}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->isSameWdth(Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;)Z
++
++    move-result p0
+ 
+     return p0
+ .end method
+@@ -1619,5 +1623,9 @@
+ 
+     invoke-direct/range {v0 .. v25}, Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;-><init>(IIII[FLjava/lang/String;IIIIIIIZIIIIIZIIIIZ)V
+ 
++    move-object/from16 v1, p0
++
++    invoke-static {v1, v0}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->propagateConfigWdth(Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;)V
++
+     return-object v0
+ .end method

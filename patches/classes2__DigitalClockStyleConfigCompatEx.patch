@@ -1,0 +1,17 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/util/ext/DigitalClockStyleConfigCompatEx.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/util/ext/DigitalClockStyleConfigCompatEx.smali
+@@ -4331,6 +4331,14 @@
+ 
+     invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+ 
++    move-result p1
++
++    if-nez p1, :cond_2d
++
++    const-string p1, "MiSansSquareF_OPPOSans4.0.ttf"
++
++    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
++
+     move-result p0
+ 
+     if-eqz p0, :cond_2f

@@ -1,0 +1,17 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/DigitalClockImpl.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/DigitalClockImpl.smali
+@@ -7692,6 +7692,14 @@
+     move-result v0
+ 
+     :cond_9
++    iget-object v1, p0, Lcom/oplus/keyguard/clock/digital/DigitalClockImpl;->clockViewRootModule:Lcom/oplus/keyguard/clock/digital/domain/model/ClockViewRootModel;
++
++    invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/model/ClockViewRootModel;->getProcessClockStyleConfig()Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;
++
++    move-result-object v1
++
++    invoke-static {v0, v1}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->onHandleDragStateChanged(ZLcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;)V
++
+     iget-object p1, p0, Lcom/oplus/keyguard/clock/digital/DigitalClockImpl;->clockViewRoot:Lcom/oplus/keyguard/clock/digital/ui/view/ClockViewRoot;
+ 
+     invoke-virtual {p1}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockViewRoot;->getClockContainer()Lcom/oplus/keyguard/clock/digital/ui/view/ClockContainer;

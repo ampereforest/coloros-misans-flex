@@ -1,0 +1,46 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/ui/view/ClockTimeView.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/ui/view/ClockTimeView.smali
+@@ -2823,6 +2823,15 @@
+     goto :goto_18
+ 
+     :cond_16
++    invoke-static {p0, p1}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->hasWdthChangedForView(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_misans_wdth_same
++
++    goto :goto_18
++
++    :cond_misans_wdth_same
+     move v0, v2
+ 
+     goto :goto_19
+@@ -2967,6 +2976,10 @@
+ 
+     invoke-static/range {v0 .. v6}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->applyFontStyle$default(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZIIILjava/lang/Object;)V
+ 
++    iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->configFamilyName:Ljava/lang/String;
++
++    invoke-static {p0, v0}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->recordAppliedWdthForView(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Ljava/lang/String;)V
++
+     invoke-static {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->onImmediateUpdate(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
+ 
+     return-void
+@@ -3222,11 +3235,15 @@
+ .end method
+ 
+ .method protected onLayout(ZIIII)V
+-    .registers 6
++    .registers 7
+ 
+     invoke-super/range {p0 .. p5}, Landroid/widget/FrameLayout;->onLayout(ZIIII)V
+ 
+     invoke-static {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->onLayout(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
++
++    iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->configFamilyName:Ljava/lang/String;
++
++    invoke-static {p0, v0}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->onClockTimeLayout(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Ljava/lang/String;)V
+ 
+     return-void
+ .end method

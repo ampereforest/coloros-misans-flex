@@ -1,0 +1,19 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/util/ClockPositionDragLayoutConfigAdapter.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/util/ClockPositionDragLayoutConfigAdapter.smali
+@@ -62,6 +62,16 @@
+ .method private final isCenterVerticalClassicLayout(Landroid/content/Context;Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;Lcom/oplus/keyguard/config/ClockStyle;)Z
+     .registers 9
+ 
++    invoke-static {p2}, Lcom/oplus/keyguard/clock/digital/util/ext/MiSansFlexStretchHelper;->resolveFormat3ClassicOverride(Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;)I
++
++    move-result v0
++
++    if-ltz v0, :cond_misans_classic_stock
++
++    return v0
++
++    :cond_misans_classic_stock
++
+     sget-object p0, Lcom/oplus/keyguard/clock/common/util/CommonUtils;->INSTANCE:Lcom/oplus/keyguard/clock/common/util/CommonUtils;
+ 
+     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/common/util/CommonUtils;->isTabletDevice()Z

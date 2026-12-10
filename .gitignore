@@ -1,0 +1,11 @@
+*.apk
+*.ttf
+*.otf
+*.p12
+*.jks
+*.pass
+*.idsig
+build/
+out/
+fonts/
+__pycache__/
