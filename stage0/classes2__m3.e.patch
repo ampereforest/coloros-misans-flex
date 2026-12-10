@@ -1,0 +1,65 @@
+--- a/classes2/m3/e.smali
++++ b/classes2/m3/e.smali
+@@ -51,13 +51,13 @@
+ 
+     const/4 v7, 0x0
+ 
+-    if-eqz v2, :cond_17
++    if-eqz v2, :cond_18
+ 
+     aget v2, v1, v7
+ 
+     aget v3, v1, v6
+ 
+-    const-string v4, "resolution"
++    const-string/jumbo v4, "resolution"
+ 
+     invoke-virtual {v0, v4, v2, v3}, Landroid/graphics/RuntimeShader;->setFloatUniform(Ljava/lang/String;FF)V
+ 
+@@ -65,10 +65,10 @@
+ 
+     iput-boolean v6, p0, Lm3/e;->n:Z
+ 
+-    :cond_17
++    :cond_18
+     iget-boolean v2, p0, Lm3/e;->n:Z
+ 
+-    if-eqz v2, :cond_3b
++    if-eqz v2, :cond_3c
+ 
+     iget-object v2, p0, Lm3/e;->d:[F
+ 
+@@ -108,10 +108,10 @@
+ 
+     iput-boolean v7, p0, Lm3/e;->n:Z
+ 
+-    :cond_3b
++    :cond_3c
+     iget-boolean v1, p0, Lm3/e;->o:Z
+ 
+-    if-eqz v1, :cond_52
++    if-eqz v1, :cond_53
+ 
+     iget-object v1, p0, Lm3/e;->c:[F
+ 
+@@ -131,10 +131,10 @@
+ 
+     iput-boolean v7, p0, Lm3/e;->o:Z
+ 
+-    :cond_52
++    :cond_53
+     iget-boolean v1, p0, Lm3/e;->p:Z
+ 
+-    if-eqz v1, :cond_66
++    if-eqz v1, :cond_67
+ 
+     iget v2, p0, Lm3/e;->h:F
+ 
+@@ -150,6 +150,6 @@
+ 
+     iput-boolean v7, p0, Lm3/e;->p:Z
+ 
+-    :cond_66
++    :cond_67
+     return-void
+ .end method

@@ -1,0 +1,36 @@
+--- a/classes2/com/oplus/keyguard/clock/common/util/SurfaceCompat$setBuffersTimestampMethod$2.smali
++++ b/classes2/com/oplus/keyguard/clock/common/util/SurfaceCompat$setBuffersTimestampMethod$2.smali
+@@ -111,7 +111,7 @@
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_41
++    if-eqz v0, :cond_42
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+ 
+@@ -131,20 +131,20 @@
+ 
+     const-string v3, "SurfaceCompat"
+ 
+-    const-string v4, "resolve"
++    const-string/jumbo v4, "resolve"
+ 
+     const/4 v6, 0x0
+ 
+     invoke-static/range {v3 .. v8}, Lcom/oplus/keyguard/clock/common/util/LogUtil;->w$default(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/oplus/keyguard/clock/common/util/LogUtil$IDebug;ILjava/lang/Object;)V
+ 
+-    :cond_41
++    :cond_42
+     instance-of v0, p0, Lj6/d;
+ 
+-    if-eqz v0, :cond_46
++    if-eqz v0, :cond_47
+ 
+     const/4 p0, 0x0
+ 
+-    :cond_46
++    :cond_47
+     check-cast p0, Ljava/lang/reflect/Method;
+ 
+     return-object p0

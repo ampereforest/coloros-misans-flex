@@ -1987,6 +1987,7 @@ def build():
     run(BAKSMALI + ["d", os.path.join(TMP_BUILD, "classes.dex"), "-o", s1], env=env)
     run(BAKSMALI + ["d", os.path.join(TMP_BUILD, "classes2.dex"), "-o", s2], env=env)
 
+    apply_stage0(s1, s2)
     hsrc = os.path.join(hsmali_dir, "com/oplus/keyguard/clock/digital/util/ext")
     hdst = os.path.join(s2, "com/oplus/keyguard/clock/digital/util/ext")
     for fn in sorted(os.listdir(hsrc)):
@@ -2058,6 +2059,11 @@ def build():
                 zi.compress_type = info.compress_type
                 zi.external_attr = info.external_attr
                 zout.writestr(zi, zin.read(fn))
+        font4_entry = f"assets/fonts/tunable/{FONT4_BASENAME}"
+        if font4_entry not in zin.namelist():
+            zi4 = zipfile.ZipInfo(font4_entry, date_time=(2009, 1, 1, 0, 0, 0))
+            zi4.compress_type = zipfile.ZIP_DEFLATED
+            zout.writestr(zi4, open(FONT4_TTF, "rb").read())
         if not wrote_font5:
             zi5 = zipfile.ZipInfo(font5_entry, date_time=(2009, 1, 1, 0, 0, 0))
             zi5.compress_type = zipfile.ZIP_DEFLATED
@@ -2105,6 +2111,85 @@ def build():
 
 
 PATCH_TARGETS = [('s1', 'com/oplus/keyguard/clock/common/util/CommonUtils.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/DigitalClockStyleConfigCompatEx.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/FontTypefaceCache.smali'), ('s2', 'com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfigTypeAdapter.smali'), ('s2', 'com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/state/ClockViewRootState.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/DigitalClockHandleLayoutMetrics.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ClockPositionDragLayoutConfigAdapter.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/StyleWidgetExKt.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/KeyguardBigViewLayoutHandler.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/AodViewLayoutHandler.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/ClockTypeFaceMetricsBuilderEx.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/TextFontHeightUtil.smali'), ('s2', 'com/oplus/keyguard/clock/digital/DigitalClockImpl.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/model/logic/StyleConfigLogic.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/view/ClockTimeView.smali')]
+STAGE0_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage0")
+_LINE_DIRECTIVE = re.compile(r"^\s*\.line \d+\s*$")
+
+
+def apply_unified_diff(lines, diff_lines, name):
+    """Apply one unified diff to a list of lines; every context/removed line must match exactly."""
+    out, i, k = [], 0, 0
+    while k < len(diff_lines) and not diff_lines[k].startswith("@@"):
+        k += 1
+    while k < len(diff_lines):
+        mh = re.match(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", diff_lines[k])
+        if not mh:
+            raise SystemExit(f"{name}: bad hunk header {diff_lines[k]!r}")
+        old_start, old_len = int(mh.group(1)), int(mh.group(2) or "1")
+        start = old_start - 1 if old_len else old_start
+        if start < i:
+            raise SystemExit(f"{name}: overlapping hunks")
+        out.extend(lines[i:start])
+        i = start
+        k += 1
+        while k < len(diff_lines) and not diff_lines[k].startswith("@@"):
+            tag, text = diff_lines[k][:1], diff_lines[k][1:]
+            if tag in (" ", "-"):
+                if i >= len(lines) or lines[i] != text:
+                    raise SystemExit(f"{name}: stock APK does not match (line {i + 1}); is it ColorOS 17 KeyguardPersonalityClocks?")
+                if tag == " ":
+                    out.append(text)
+                i += 1
+            elif tag == "+":
+                out.append(text)
+            k += 1
+    out.extend(lines[i:])
+    return out
+
+
+def apply_stage0(s1, s2):
+    """Stage 0: bring a stock APK up to the MiSans-ready base (Font #4 slot, colon kerning helper, ...).
+
+    Skipped automatically when the input already contains it.
+    """
+    cu = os.path.join(s1, "com/oplus/keyguard/clock/common/util/CommonUtils.smali")
+    if "getDigitalFontsWithMiSans" in open(cu, encoding="utf-8").read():
+        print("  Stage 0: input already MiSans-ready, skipping")
+        return
+    roots = {"classes": s1, "classes2": s2}
+    # The MiSans-ready base was assembled without .line debug info; match it so every anchor lines up.
+    stripped = 0
+    for root in (s1, s2):
+        for r, _, fs in os.walk(root):
+            for fn in fs:
+                if fn.endswith(".smali"):
+                    p = os.path.join(r, fn)
+                    src = open(p, encoding="utf-8").read().splitlines(keepends=True)
+                    kept = [l for l in src if not _LINE_DIRECTIVE.match(l)]
+                    if len(kept) != len(src):
+                        open(p, "w", encoding="utf-8").writelines(kept)
+                        stripped += 1
+    print(f"  Stage 0: removed .line debug info from {stripped} smali files")
+    patches = sorted(f for f in os.listdir(STAGE0_DIR) if f.endswith(".patch"))
+    for pf in patches:
+        diff = open(os.path.join(STAGE0_DIR, pf), encoding="utf-8").read().splitlines(keepends=True)
+        target = next(l for l in diff if l.startswith("+++ "))[4:].strip()
+        assert target.startswith("b/")
+        dexname, rel = target[2:].split("/", 1)
+        path = os.path.join(roots[dexname], rel)
+        src = open(path, encoding="utf-8").read().splitlines(keepends=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.writelines(apply_unified_diff(src, diff, pf))
+    new_root = os.path.join(STAGE0_DIR, "new")
+    added = 0
+    for r, _, fs in os.walk(new_root):
+        for fn in fs:
+            rel = os.path.relpath(os.path.join(r, fn), new_root)
+            dexname, sub = rel.split(os.sep, 1)
+            dst = os.path.join(roots[dexname], sub)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(os.path.join(r, fn), dst)
+            added += 1
+    print(f"  Stage 0: applied {len(patches)} base patches, added {added} classes")
 
 
 def snapshot_targets(s1, s2):

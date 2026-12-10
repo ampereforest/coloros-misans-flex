@@ -1,0 +1,39 @@
+--- a/classes2/com/oplus/keyguard/clock/text/ui/animation/WidgetAnimBridge.smali
++++ b/classes2/com/oplus/keyguard/clock/text/ui/animation/WidgetAnimBridge.smali
+@@ -161,7 +161,7 @@
+ 
+     iget-object v0, p0, Lcom/oplus/keyguard/clock/text/ui/animation/WidgetAnimBridge;->hostCallback:Lcom/oplus/keyguard/clock/common/callback/KeyguardStyleHostCallbackWrapper;
+ 
+-    if-eqz v0, :cond_1b
++    if-eqz v0, :cond_1c
+ 
+     invoke-virtual {v0}, Lcom/oplus/keyguard/clock/common/callback/KeyguardStyleHostCallbackWrapper;->getCallbackStub()Lv4/d;
+ 
+@@ -169,14 +169,14 @@
+ 
+     if-nez v0, :cond_b
+ 
+-    goto :goto_1b
++    goto :goto_1c
+ 
+     :cond_b
+     const-string v1, "WidgetAnimBridge"
+ 
+     const/4 v2, 0x4
+ 
+-    const-string v3, "resetWidgetAnim"
++    const-string/jumbo v3, "resetWidgetAnim"
+ 
+     const/4 v4, 0x0
+ 
+@@ -188,8 +188,8 @@
+ 
+     invoke-interface {v0, v3, p0}, Lv4/d;->onCall(Ljava/lang/String;Landroid/os/Bundle;)Landroid/os/Bundle;
+ 
+-    :cond_1b
+-    :goto_1b
++    :cond_1c
++    :goto_1c
+     return-void
+ .end method
+ 

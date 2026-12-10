@@ -1,0 +1,264 @@
+--- a/classes/com/oplus/keyguard/clock/common/util/CommonUtils.smali
++++ b/classes/com/oplus/keyguard/clock/common/util/CommonUtils.smali
+@@ -757,6 +757,70 @@
+     return-void
+ .end method
+ 
++.method private static getDigitalFontsWithMiSans()[Ljava/lang/String;
++    .registers 3
++
++    const/16 v0, 0x9
++
++    new-array v0, v0, [Ljava/lang/String;
++
++    const/4 v1, 0x0
++
++    const-string v2, "fonts/tunable/OPPOSans4.0.ttf"
++
++    aput-object v2, v0, v1
++
++    const/4 v1, 0x1
++
++    const-string v2, "fonts/tunable/OPPODigit00.ttf"
++
++    aput-object v2, v0, v1
++
++    const/4 v1, 0x2
++
++    const-string v2, "fonts/tunable/OPPOSerif.ttf"
++
++    aput-object v2, v0, v1
++
++    const/4 v1, 0x3
++
++    const-string v2, "fonts/tunable/MiSansRoundedF_OPPOSans4.0.ttf"
++
++    aput-object v2, v0, v1
++
++    const/4 v1, 0x4
++
++    const-string v2, "fonts/fixed/OPPODigit01.ttf"
++
++    aput-object v2, v0, v1
++
++    const/4 v1, 0x5
++
++    const-string v2, "fonts/fixed/OPPODigit06.ttf"
++
++    aput-object v2, v0, v1
++
++    const/4 v1, 0x6
++
++    const-string v2, "fonts/fixed/OPPODigit04.ttf"
++
++    aput-object v2, v0, v1
++
++    const/4 v1, 0x7
++
++    const-string v2, "fonts/fixed/OPPODigit07.ttf"
++
++    aput-object v2, v0, v1
++
++    const/16 v1, 0x8
++
++    const-string v2, "fonts/fixed/OPPODigit08.ttf"
++
++    aput-object v2, v0, v1
++
++    return-object v0
++.end method
++
+ .method public static final getEditBoxRectToSamplingArea(Landroid/view/View;)Landroid/graphics/Rect;
+     .registers 8
+ 
+@@ -929,125 +993,113 @@
+ 
+     sget-boolean v0, Lcom/oplus/keyguard/clock/common/util/CommonUtils;->isLauncher:Z
+ 
+-    if-eqz v0, :cond_15
++    if-eqz v0, :cond_f
++
++    invoke-static {}, Lcom/oplus/keyguard/clock/common/util/CommonUtils;->getDigitalFontsWithMiSans()[Ljava/lang/String;
++
++    move-result-object p0
++
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    return-object p0
++
++    :cond_f
++    if-eqz p1, :cond_4a
++
++    const/4 v0, 0x2
++
++    if-eq p1, v0, :cond_31
++
++    sget-boolean p1, Ls5/a;->b:Z
++
++    if-nez p1, :cond_23
+ 
+     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+ 
+     move-result-object p0
+ 
+-    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_GM_domestic_digital:I
++    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_GM_domestic:I
+ 
+     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+     move-result-object p0
+ 
++    goto :goto_2d
++
++    :cond_23
++    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object p0
++
++    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_GM_export:I
++
++    invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
++
++    move-result-object p0
++
++    :goto_2d
+     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+     return-object p0
+ 
+-    :cond_15
+-    if-eqz p1, :cond_56
+-
+-    const/4 v0, 0x2
+-
+-    if-eq p1, v0, :cond_37
+-
+-    sget-boolean p1, Ls5/a;->b:Z
+-
+-    if-nez p1, :cond_29
++    :cond_31
++    invoke-static {}, Ls5/d;->f()Z
++
++    move-result p1
++
++    if-eqz p1, :cond_42
+ 
+     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+ 
+     move-result-object p0
+ 
+-    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_GM_domestic:I
++    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_GM_domestic_digital_low_machine:I
+ 
+     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+-    goto :goto_33
+-
+-    :cond_29
++    goto :goto_46
++
++    :cond_42
++    invoke-static {}, Lcom/oplus/keyguard/clock/common/util/CommonUtils;->getDigitalFontsWithMiSans()[Ljava/lang/String;
++
++    move-result-object p0
++
++    :goto_46
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    return-object p0
++
++    :cond_4a
++    sget-boolean p1, Ls5/a;->a:Z
++
++    if-eqz p1, :cond_59
++
+     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+ 
+     move-result-object p0
+ 
+-    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_GM_export:I
++    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_one_plus:I
+ 
+     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+-    :goto_33
+-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+-
+-    return-object p0
+-
+-    :cond_37
+-    invoke-static {}, Ls5/d;->f()Z
+-
+-    move-result p1
+-
+-    if-eqz p1, :cond_48
+-
++    goto :goto_63
++
++    :cond_59
+     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+ 
+     move-result-object p0
+ 
+-    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_GM_domestic_digital_low_machine:I
++    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts:I
+ 
+     invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+-    goto :goto_52
+-
+-    :cond_48
+-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+-
+-    move-result-object p0
+-
+-    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_GM_domestic_digital:I
+-
+-    invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    :goto_52
+-    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+-
+-    return-object p0
+-
+-    :cond_56
+-    sget-boolean p1, Ls5/a;->a:Z
+-
+-    if-eqz p1, :cond_65
+-
+-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+-
+-    move-result-object p0
+-
+-    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts_for_one_plus:I
+-
+-    invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    goto :goto_6f
+-
+-    :cond_65
+-    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+-
+-    move-result-object p0
+-
+-    sget p1, Lcom/oplus/keyguard/clock/common/R$array;->keyguard_style_fonts:I
+-
+-    invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    :goto_6f
++    :goto_63
+     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+ 
+     return-object p0

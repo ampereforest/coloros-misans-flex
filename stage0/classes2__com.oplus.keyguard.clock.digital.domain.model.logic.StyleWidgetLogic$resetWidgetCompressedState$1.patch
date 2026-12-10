@@ -1,0 +1,11 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic$resetWidgetCompressedState$1.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic$resetWidgetCompressedState$1.smali
+@@ -126,7 +126,7 @@
+ 
+     const-string v2, "StyleWidgetLogic"
+ 
+-    const-string v3, "resetWidgetCompressedState"
++    const-string/jumbo v3, "resetWidgetCompressedState"
+ 
+     invoke-static {v2, v3, v0, v1, v0}, Lcom/oplus/keyguard/clock/digital/util/DigitalClockLogUtil;->d$default(Ljava/lang/String;Ljava/lang/String;Lcom/oplus/keyguard/clock/common/util/LogUtil$IDebug;ILjava/lang/Object;)V
+ 

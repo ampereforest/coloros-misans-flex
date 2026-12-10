@@ -1,0 +1,517 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic.smali
+@@ -3559,7 +3559,7 @@
+     :cond_16
+     move/from16 v17, v3
+ 
+-    goto/16 :goto_4e2
++    goto/16 :goto_4e3
+ 
+     :cond_1a
+     instance-of v4, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$ColorConfigChangeIntent;
+@@ -3866,7 +3866,7 @@
+ 
+     const/4 v4, -0x1
+ 
+-    if-eqz v2, :cond_238
++    if-eqz v2, :cond_239
+ 
+     iget-object v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->ctx:Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;
+ 
+@@ -4019,10 +4019,10 @@
+ 
+     if-eq v8, v4, :cond_1ef
+ 
+-    if-eq v8, v7, :cond_22f
++    if-eq v8, v7, :cond_230
+ 
+     :cond_1ef
+-    const-string v4, "resetWidgetContainerRows phase = "
++    const-string/jumbo v4, "resetWidgetContainerRows phase = "
+ 
+     const-string v10, " lastPhase = "
+ 
+@@ -4048,7 +4048,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_214
++    if-eqz v4, :cond_215
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$HostHandleDragged;->getCallback()Lx6/a;
+ 
+@@ -4056,17 +4056,17 @@
+ 
+     invoke-direct {v0, v5, v4}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->applyTabletCenterVerticalBigToClassicWidgetRows(ILx6/a;)V
+ 
+-    goto :goto_217
+-
+-    :cond_214
++    goto :goto_218
++
++    :cond_215
+     invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->resetWidgetCompressedState()V
+ 
+-    :goto_217
++    :goto_218
+     iget v4, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->lastClockPhase:I
+ 
+-    if-ne v4, v3, :cond_22d
+-
+-    if-ne v7, v6, :cond_22d
++    if-ne v4, v3, :cond_22e
++
++    if-ne v7, v6, :cond_22e
+ 
+     invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->getKeyguardClockStyle()Lcom/oplus/keyguard/config/ClockStyle;
+ 
+@@ -4080,14 +4080,14 @@
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_22d
++    if-eqz v2, :cond_22e
+ 
+     iput-boolean v6, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->preserveIntentCompressedRowsOnClassicToBigMorphology:Z
+ 
+-    :cond_22d
++    :cond_22e
+     iput v7, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->lastClockPhase:I
+ 
+-    :cond_22f
++    :cond_230
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$HostHandleDragged;->getCallback()Lx6/a;
+ 
+     move-result-object v1
+@@ -4098,12 +4098,12 @@
+ 
+     return v2
+ 
+-    :cond_238
++    :cond_239
+     const/4 v2, 0x0
+ 
+     instance-of v5, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$ClockTimeDraggingStateChangeIntent;
+ 
+-    if-eqz v5, :cond_25a
++    if-eqz v5, :cond_25b
+ 
+     check-cast v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$ClockTimeDraggingStateChangeIntent;
+ 
+@@ -4123,21 +4123,21 @@
+ 
+     move-result v1
+ 
+-    if-nez v1, :cond_256
++    if-nez v1, :cond_257
+ 
+     iput-boolean v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->preserveIntentCompressedRowsOnClassicToBigMorphology:Z
+ 
+     return v2
+ 
+-    :cond_256
++    :cond_257
+     move/from16 v17, v2
+ 
+-    goto/16 :goto_4e2
+-
+-    :cond_25a
++    goto/16 :goto_4e3
++
++    :cond_25b
+     instance-of v2, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$ClockPositionDragStartIntent;
+ 
+-    if-eqz v2, :cond_263
++    if-eqz v2, :cond_264
+ 
+     const/4 v2, 0x1
+ 
+@@ -4145,12 +4145,12 @@
+ 
+     return v2
+ 
+-    :cond_263
++    :cond_264
+     const/4 v2, 0x1
+ 
+     instance-of v5, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$ClockPositionDragEndIntent;
+ 
+-    if-eqz v5, :cond_27a
++    if-eqz v5, :cond_27b
+ 
+     check-cast v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$ClockPositionDragEndIntent;
+ 
+@@ -4170,10 +4170,10 @@
+ 
+     return v2
+ 
+-    :cond_27a
++    :cond_27b
+     instance-of v2, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$TimeFamilyChanged;
+ 
+-    if-eqz v2, :cond_2c6
++    if-eqz v2, :cond_2c7
+ 
+     iget-object v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->ctx:Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;
+ 
+@@ -4207,20 +4207,20 @@
+ 
+     move-result-object v5
+ 
+-    if-eqz v1, :cond_2a4
++    if-eqz v1, :cond_2a5
+ 
+     invoke-direct {v0, v5}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->getClockPhaseState(Lcom/oplus/keyguard/config/ClockStyle;)I
+ 
+     move-result v3
+ 
+-    :cond_2a4
++    :cond_2a5
+     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+ 
+     move-result-object v3
+ 
+     invoke-virtual {v0, v5, v3}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->notifyWidgetClockStyleAndPhaseState(Lcom/oplus/keyguard/config/ClockStyle;Ljava/lang/Integer;)V
+ 
+-    if-eq v4, v1, :cond_2c1
++    if-eq v4, v1, :cond_2c2
+ 
+     invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->getKeyguardClockStyle()Lcom/oplus/keyguard/config/ClockStyle;
+ 
+@@ -4228,7 +4228,7 @@
+ 
+     sget-object v3, Lcom/oplus/keyguard/config/ClockStyle;->CENTER_HORIZONTAL_SINGLE_CLOCK:Lcom/oplus/keyguard/config/ClockStyle;
+ 
+-    if-ne v1, v3, :cond_2c1
++    if-ne v1, v3, :cond_2c2
+ 
+     invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->getEditBoxViewState()Lcom/oplus/keyguard/clock/common/domain/state/EditBoxViewState;
+ 
+@@ -4238,32 +4238,32 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_2c1
++    if-eqz v1, :cond_2c2
+ 
+     const/4 v8, 0x1
+ 
+-    goto :goto_2c2
+-
+-    :cond_2c1
++    goto :goto_2c3
++
++    :cond_2c2
+     const/4 v8, 0x0
+ 
+-    :goto_2c2
++    :goto_2c3
+     iput-boolean v8, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->pendingRecalculateWidgetRowsAfterFontTypeChange:Z
+ 
+     const/4 v2, 0x0
+ 
+     return v2
+ 
+-    :cond_2c6
++    :cond_2c7
+     const/4 v2, 0x0
+ 
+     instance-of v3, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$RecalculateWidgetRowsAfterFixedFontLayout;
+ 
+-    if-eqz v3, :cond_2e0
++    if-eqz v3, :cond_2e1
+ 
+     iget-boolean v3, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->pendingRecalculateWidgetRowsAfterFontTypeChange:Z
+ 
+-    if-eqz v3, :cond_2dd
++    if-eqz v3, :cond_2de
+ 
+     iput-boolean v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->pendingRecalculateWidgetRowsAfterFontTypeChange:Z
+ 
+@@ -4279,15 +4279,15 @@
+ 
+     return v16
+ 
+-    :cond_2dd
++    :cond_2de
+     const/16 v16, 0x1
+ 
+     return v16
+ 
+-    :cond_2e0
++    :cond_2e1
+     instance-of v2, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$ClockStyleChanged;
+ 
+-    if-eqz v2, :cond_35a
++    if-eqz v2, :cond_35b
+ 
+     invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->resetWidgetCompressedState()V
+ 
+@@ -4325,7 +4325,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_31e
++    if-eqz v4, :cond_31f
+ 
+     invoke-direct {v0}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->getPluginContext()Landroid/content/Context;
+ 
+@@ -4335,7 +4335,7 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_31e
++    if-eqz v4, :cond_31f
+ 
+     iget-object v1, v1, Lj6/c;->b:Ljava/lang/Object;
+ 
+@@ -4345,9 +4345,9 @@
+ 
+     move-result v1
+ 
+-    goto :goto_326
+-
+-    :cond_31e
++    goto :goto_327
++
++    :cond_31f
+     iget-object v1, v1, Lj6/c;->a:Ljava/lang/Object;
+ 
+     check-cast v1, Ljava/lang/Number;
+@@ -4356,7 +4356,7 @@
+ 
+     move-result v1
+ 
+-    :goto_326
++    :goto_327
+     invoke-virtual {v3}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->getStyleWidgetState()Lcom/oplus/keyguard/clock/common/stylewidget/StyleWidgetState;
+ 
+     move-result-object v3
+@@ -4403,10 +4403,10 @@
+ 
+     return v17
+ 
+-    :cond_35a
++    :cond_35b
+     instance-of v2, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;
+ 
+-    if-eqz v2, :cond_4c2
++    if-eqz v2, :cond_4c3
+ 
+     iget-object v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->ctx:Lcom/oplus/keyguard/clock/digital/domain/model/logic/RootLogicContext;
+ 
+@@ -4428,17 +4428,17 @@
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_41f
++    if-eqz v5, :cond_420
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->isExpand()Z
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_41f
++    if-eqz v5, :cond_420
+ 
+     iget-boolean v4, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->isDigitalClockButtonExpandSession:Z
+ 
+-    if-eqz v4, :cond_395
++    if-eqz v4, :cond_396
+ 
+     iget v4, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->initClockHeight:F
+ 
+@@ -4446,7 +4446,7 @@
+ 
+     cmpl-float v4, v4, v5
+ 
+-    if-lez v4, :cond_395
++    if-lez v4, :cond_396
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->getChangeRows()I
+ 
+@@ -4462,12 +4462,12 @@
+ 
+     invoke-static {v6, v2, v9, v4, v9}, Lcom/oplus/keyguard/clock/digital/util/DigitalClockLogUtil;->d$default(Ljava/lang/String;Ljava/lang/String;Lcom/oplus/keyguard/clock/common/util/LogUtil$IDebug;ILjava/lang/Object;)V
+ 
+-    :goto_393
++    :goto_394
+     const/4 v2, 0x1
+ 
+-    goto :goto_3d3
+-
+-    :cond_395
++    goto :goto_3d4
++
++    :cond_396
+     invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->getKeyguardClockStyleConfig()Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;
+ 
+     move-result-object v4
+@@ -4476,13 +4476,13 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_3bc
++    if-nez v4, :cond_3bd
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->getChangeRows()I
+ 
+     move-result v4
+ 
+-    if-lez v4, :cond_3bc
++    if-lez v4, :cond_3bd
+ 
+     invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->getKeyguardClockStyleConfig()Lcom/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig;
+ 
+@@ -4508,7 +4508,7 @@
+ 
+     invoke-static {v6, v4, v9, v8, v9}, Lcom/oplus/keyguard/clock/digital/util/DigitalClockLogUtil;->d$default(Ljava/lang/String;Ljava/lang/String;Lcom/oplus/keyguard/clock/common/util/LogUtil$IDebug;ILjava/lang/Object;)V
+ 
+-    :cond_3bc
++    :cond_3bd
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->getTextSize()F
+ 
+     move-result v4
+@@ -4531,9 +4531,9 @@
+ 
+     iput v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->initDragOffsetY:I
+ 
+-    goto :goto_393
+-
+-    :goto_3d3
++    goto :goto_394
++
++    :goto_3d4
+     iput-boolean v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->isWidgetsContainerExpanding:Z
+ 
+     invoke-direct {v0}, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->shouldCompressFontHeightForWidgetExpand()Z
+@@ -4602,18 +4602,18 @@
+ 
+     return v16
+ 
+-    :cond_41f
++    :cond_420
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->isStart()Z
+ 
+     move-result v5
+ 
+-    if-nez v5, :cond_463
++    if-nez v5, :cond_464
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->isExpand()Z
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_463
++    if-eqz v5, :cond_464
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->getChangeRows()I
+ 
+@@ -4631,13 +4631,13 @@
+ 
+     iget-boolean v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->isDigitalClockButtonExpandSession:Z
+ 
+-    if-eqz v2, :cond_453
++    if-eqz v2, :cond_454
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->getChangeRows()I
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_453
++    if-nez v2, :cond_454
+ 
+     const-string/jumbo v2, "widgets collapse end, restore button expand session"
+ 
+@@ -4651,12 +4651,12 @@
+ 
+     iput v4, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->preExpandPortTimeFontHeight:I
+ 
+-    goto :goto_454
+-
+-    :cond_453
++    goto :goto_455
++
++    :cond_454
+     const/4 v5, 0x0
+ 
+-    :goto_454
++    :goto_455
+     iput-boolean v5, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->isWidgetsContainerExpanding:Z
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->getChangeRows()I
+@@ -4671,20 +4671,20 @@
+ 
+     return v16
+ 
+-    :cond_463
++    :cond_464
+     const/4 v5, 0x0
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->isStart()Z
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_4ad
++    if-eqz v4, :cond_4ae
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeStateIntent;->isExpand()Z
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_4ad
++    if-nez v4, :cond_4ae
+ 
+     iput-boolean v5, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->isWidgetsContainerExpanding:Z
+ 
+@@ -4746,7 +4746,7 @@
+ 
+     return v16
+ 
+-    :cond_4ad
++    :cond_4ae
+     const/4 v4, 0x4
+ 
+     const/16 v16, 0x1
+@@ -4767,16 +4767,16 @@
+ 
+     return v16
+ 
+-    :cond_4c2
++    :cond_4c3
+     const/16 v16, 0x1
+ 
+     instance-of v2, v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeIntent;
+ 
+-    if-eqz v2, :cond_4e0
++    if-eqz v2, :cond_4e1
+ 
+     iget-boolean v2, v0, Lcom/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic;->isWidgetsContainerExpanding:Z
+ 
+-    if-eqz v2, :cond_4d6
++    if-eqz v2, :cond_4d7
+ 
+     check-cast v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeIntent;
+ 
+@@ -4788,7 +4788,7 @@
+ 
+     return v16
+ 
+-    :cond_4d6
++    :cond_4d7
+     check-cast v1, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeIntent;
+ 
+     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/domain/intent/ClockViewRootIntent$WidgetsContainerSizeChangeIntent;->getChangHeight()I
+@@ -4799,10 +4799,10 @@
+ 
+     return v16
+ 
+-    :cond_4e0
++    :cond_4e1
+     const/16 v17, 0x0
+ 
+-    :goto_4e2
++    :goto_4e3
+     return v17
+ .end method
+ 

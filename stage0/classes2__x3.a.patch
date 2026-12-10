@@ -1,0 +1,11 @@
+--- a/classes2/x3/a.smali
++++ b/classes2/x3/a.smali
+@@ -4,7 +4,7 @@
+ 
+ 
+ # static fields
+-.field public static a:Z = false
++.field public static a:Z
+ 
+ .field public static b:Landroid/content/Context;
+ 

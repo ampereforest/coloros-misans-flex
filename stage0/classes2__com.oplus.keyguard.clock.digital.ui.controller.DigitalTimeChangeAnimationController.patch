@@ -1,0 +1,163 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/ui/controller/DigitalTimeChangeAnimationController.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/ui/controller/DigitalTimeChangeAnimationController.smali
+@@ -1790,7 +1790,7 @@
+ 
+     if-eqz v2, :cond_37
+ 
+-    goto/16 :goto_356
++    goto/16 :goto_359
+ 
+     :cond_37
+     invoke-virtual/range {p2 .. p2}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->getWakefulness()I
+@@ -2455,6 +2455,8 @@
+     invoke-virtual {v0, v5}, Lcom/oplus/keyguard/clock/digital/widget/MyCustomizedTextView;->tryUpdateText(Ljava/lang/CharSequence;)V
+ 
+     :cond_2eb
++    invoke-static {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->onAnimatedTimeChange(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
++
+     move-object v0, v2
+ 
+     sget-object v2, Lcom/oplus/keyguard/clock/digital/util/DigitalClockHourOnesDiagLog;->INSTANCE:Lcom/oplus/keyguard/clock/digital/util/DigitalClockHourOnesDiagLog;
+@@ -2493,11 +2495,11 @@
+ 
+     const/4 v4, 0x1
+ 
+-    if-eq v3, v0, :cond_346
++    if-eq v3, v0, :cond_349
+ 
+     const/4 v9, 0x4
+ 
+-    if-eq v3, v9, :cond_346
++    if-eq v3, v9, :cond_349
+ 
+     invoke-virtual {v13}, Ljava/lang/Object;->toString()Ljava/lang/String;
+ 
+@@ -2509,7 +2511,7 @@
+ 
+     move-result v6
+ 
+-    if-ge v4, v6, :cond_328
++    if-ge v4, v6, :cond_32b
+ 
+     invoke-virtual {v5, v4}, Ljava/lang/String;->charAt(I)C
+ 
+@@ -2519,12 +2521,12 @@
+ 
+     move-result-object v5
+ 
+-    goto :goto_329
+-
+-    :cond_328
++    goto :goto_32c
++
++    :cond_32b
+     move-object v5, v11
+ 
+-    :goto_329
++    :goto_32c
+     invoke-virtual {v14}, Ljava/lang/Object;->toString()Ljava/lang/String;
+ 
+     move-result-object v6
+@@ -2535,7 +2537,7 @@
+ 
+     move-result v7
+ 
+-    if-ge v4, v7, :cond_33f
++    if-ge v4, v7, :cond_342
+ 
+     invoke-virtual {v6, v4}, Ljava/lang/String;->charAt(I)C
+ 
+@@ -2545,45 +2547,45 @@
+ 
+     move-result-object v12
+ 
+-    goto :goto_340
+-
+-    :cond_33f
++    goto :goto_343
++
++    :cond_342
+     move-object v12, v11
+ 
+-    :goto_340
++    :goto_343
+     invoke-static {v5, v12}, Lkotlin/jvm/internal/i;->c(Ljava/lang/Object;Ljava/lang/Object;)Z
+ 
+     move-result v5
+ 
+-    if-nez v5, :cond_348
+-
+-    :cond_346
++    if-nez v5, :cond_34b
++
++    :cond_349
+     move v5, v4
+ 
+-    goto :goto_349
+-
+-    :cond_348
++    goto :goto_34c
++
++    :cond_34b
+     const/4 v5, 0x0
+ 
+-    :goto_349
++    :goto_34c
+     invoke-virtual {v2, v3, v5}, Lcom/oplus/keyguard/clock/digital/util/DigitalClockHourOnesDiagLog;->logAnimationPlan(IZ)V
+ 
+-    if-eq v3, v4, :cond_370
++    if-eq v3, v4, :cond_373
+ 
+     const/4 v2, 0x2
+ 
+-    if-eq v3, v2, :cond_369
+-
+-    if-eq v3, v0, :cond_360
++    if-eq v3, v2, :cond_36c
++
++    if-eq v3, v0, :cond_363
+ 
+     const/4 v9, 0x4
+ 
+-    if-eq v3, v9, :cond_357
+-
+-    :goto_356
+-    return-void
+-
+-    :cond_357
++    if-eq v3, v9, :cond_35a
++
++    :goto_359
++    return-void
++
++    :cond_35a
+     move-object/from16 v0, p0
+ 
+     invoke-direct {v0, v1, v4, v4}, Lcom/oplus/keyguard/clock/digital/ui/controller/DigitalTimeChangeAnimationController;->animateBothMinuteDigits(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZ)V
+@@ -2592,7 +2594,7 @@
+ 
+     return-void
+ 
+-    :cond_360
++    :cond_363
+     move-object/from16 v0, p0
+ 
+     invoke-direct {v0, v1, v4, v4}, Lcom/oplus/keyguard/clock/digital/ui/controller/DigitalTimeChangeAnimationController;->animateBothMinuteDigits(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZ)V
+@@ -2601,7 +2603,7 @@
+ 
+     return-void
+ 
+-    :cond_369
++    :cond_36c
+     const/4 v2, 0x0
+ 
+     move-object/from16 v0, p0
+@@ -2610,7 +2612,7 @@
+ 
+     return-void
+ 
+-    :cond_370
++    :cond_373
+     move-object/from16 v0, p0
+ 
+     invoke-direct/range {p0 .. p1}, Lcom/oplus/keyguard/clock/digital/ui/controller/DigitalTimeChangeAnimationController;->animateSingleMinuteDigit(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V

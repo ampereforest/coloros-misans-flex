@@ -1,0 +1,67 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/util/ext/DigitalClockStyleConfigCompatEx.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/util/ext/DigitalClockStyleConfigCompatEx.smali
+@@ -4288,7 +4288,7 @@
+ .method public final isVariableFont(Ljava/lang/String;)Z
+     .registers 2
+ 
+-    if-eqz p1, :cond_27
++    if-eqz p1, :cond_2f
+ 
+     invoke-static {p1}, Lg7/o;->j0(Ljava/lang/String;)Ljava/lang/CharSequence;
+ 
+@@ -4300,7 +4300,7 @@
+ 
+     if-nez p0, :cond_d
+ 
+-    goto :goto_27
++    goto :goto_2f
+ 
+     :cond_d
+     const-string p1, "OPPOSerif.ttf"
+@@ -4309,7 +4309,7 @@
+ 
+     move-result p1
+ 
+-    if-nez p1, :cond_25
++    if-nez p1, :cond_2d
+ 
+     const-string p1, "OPPOSans4.0.ttf"
+ 
+@@ -4317,23 +4317,31 @@
+ 
+     move-result p1
+ 
+-    if-nez p1, :cond_25
++    if-nez p1, :cond_2d
+ 
+     const-string p1, "OPPODigit00.ttf"
+ 
+     invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+ 
++    move-result p1
++
++    if-nez p1, :cond_2d
++
++    const-string p1, "MiSansRoundedF_OPPOSans4.0.ttf"
++
++    invoke-virtual {p0, p1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
++
+     move-result p0
+ 
+-    if-eqz p0, :cond_27
+-
+-    :cond_25
++    if-eqz p0, :cond_2f
++
++    :cond_2d
+     const/4 p0, 0x1
+ 
+     return p0
+ 
+-    :cond_27
+-    :goto_27
++    :cond_2f
++    :goto_2f
+     const/4 p0, 0x0
+ 
+     return p0

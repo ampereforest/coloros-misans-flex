@@ -1,0 +1,11 @@
+--- a/classes2/com/google/android/material/appbar/COUICollapsingTextHelper.smali
++++ b/classes2/com/google/android/material/appbar/COUICollapsingTextHelper.smali
+@@ -14,7 +14,7 @@
+ 
+ .field private static final TAG:Ljava/lang/String; = "CollapsingTextHelper"
+ 
+-.field private static final USE_SCALING_TEXTURE:Z = false
++.field private static final USE_SCALING_TEXTURE:Z
+ 
+ 
+ # instance fields
