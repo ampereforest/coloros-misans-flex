@@ -1141,6 +1141,7 @@ public final class MiSansColonOneKerningHelper {
     private static final long ANIM_DURATION_MS = 360L;
     private static final long ROLLOVER_WINDOW_MS = 160L;
     private static final PathInterpolator EASE_OUT = new PathInterpolator(0.22f, 1.0f, 0.36f, 1.0f);
+    private static final int[] ZERO_DX = new int[5];
 
     private static final WeakHashMap<ClockTimeView, AnimState> STATES =
             new WeakHashMap<ClockTimeView, AnimState>();
@@ -1149,11 +1150,12 @@ public final class MiSansColonOneKerningHelper {
 
     private static final class AnimState {
         ValueAnimator animator;
+        final int[] appliedDx = new int[5];
+        final int[] targetDx = new int[5];
         final float[] curTx = new float[5];
         final float[] startTx = new float[5];
-        final float[] endTx = new float[5];
-        final int[] laidLeft = new int[5];
-        boolean hasLaidLeft;
+        final int[] prevLayoutLeft = new int[5];
+        boolean hasPrevLayoutLeft;
         String lastMinuteTens;
         long lastRolloverMs;
         int freezeCount;
@@ -1164,6 +1166,52 @@ public final class MiSansColonOneKerningHelper {
 
     private static boolean isMiSansFamily(String familyName) {
         return familyName != null && familyName.contains(MISANS_MARKER);
+    }
+
+    private static int findContainerIndex(ClockTimeView ctv, DigitalTimeContainer c) {
+        if (c == ctv.getTimeHourFirstContainer()) return 0;
+        if (c == ctv.getTimeHourSecondContainer()) return 1;
+        if (c == ctv.getTimeSymbolContainer()) return 2;
+        if (c == ctv.getTimeMinutesFirstContainer()) return 3;
+        if (c == ctv.getTimeMinutesSecondContainer()) return 4;
+        return -1;
+    }
+
+    /**
+     * Hooked immediately after super.onLayout() in DigitalTimeContainer.onLayout():
+     *   - super.onLayout() just placed DigitalTimeView at its exact stock un-kerned left.
+     *   - Reset appliedDx[idx] = 0 and IMMEDIATELY re-apply targetDx[idx] via
+     *     DigitalTimeView.offsetLeftAndRight() BEFORE frame 0 can ever draw (even while
+     *     frozen during a scene transition or during OplusLauncher SurfaceSyncGroup reparent!).
+     */
+    public static void onContainerLayout(DigitalTimeContainer container) {
+        if (container == null) return;
+        DigitalTimeView dtv = container.getDigitalTimeView();
+        if (dtv == null) return;
+        ViewParent pp = container.getParent();
+        if (!(pp instanceof ClockTimeView)) return;
+        ClockTimeView ctv = (ClockTimeView) pp;
+        int idx = findContainerIndex(ctv, container);
+        if (idx < 0) return;
+
+        AnimState st = STATES.get(ctv);
+        if (!isMiSansFamily(ctv.getConfigFamilyName())) {
+            if (st != null) {
+                st.appliedDx[idx] = 0;
+                st.targetDx[idx] = 0;
+            }
+            return;
+        }
+        if (st == null) {
+            st = new AnimState();
+            STATES.put(ctv, st);
+        }
+        st.appliedDx[idx] = 0;
+        int dx = st.targetDx[idx];
+        if (dx != 0) {
+            dtv.offsetLeftAndRight(dx);
+            st.appliedDx[idx] = dx;
+        }
     }
 
     public static void onImmediateUpdate(ClockTimeView ctv) {
@@ -1217,26 +1265,35 @@ public final class MiSansColonOneKerningHelper {
         applyInternal(ctv, canAnim, timeChanged, false, false, false, false);
     }
 
+    /**
+     * Preserve STATES entry across transient detach/re-attach (OplusLauncher SurfaceSyncGroup
+     * reparenting removes and immediately re-adds the SAME ClockViewRoot!) so appliedDx and
+     * targetDx are never lost or double-applied. WeakHashMap reclaims destroyed views automatically.
+     */
     public static void onDetached(ClockTimeView ctv) {
         if (ctv == null) return;
-        AnimState st = STATES.remove(ctv);
-        if (st != null && st.animator != null) {
-            st.animator.cancel();
-            st.animator = null;
+        AnimState st = STATES.get(ctv);
+        if (st != null) {
+            if (st.animator != null) {
+                st.animator.cancel();
+                st.animator = null;
+            }
+            clearContainerTx(getContainers(ctv), st);
         }
     }
 
     /**
      * Hooked from DigitalClockLayoutTransitionAssembler.layoutElementState(View, String):
-     *   - Ensures resting DigitalTimeContainer.translationX is synchronized on any unfrozen
-     *     ClockTimeView BEFORE the transition engine reads fromState.x / toState.x.
-     *   - Returns parent DigitalTimeContainer.getTranslationX() so LayoutElementState.x
-     *     captures the true visual X (eliminating 100% of post-transition jumps and
-     *     mid-transition digit collisions on HH:1m!).
+     *   - Resting kerning is baked directly into DigitalTimeView.left via offsetLeftAndRight()
+     *     while DigitalTimeContainer.translationX stays 0.0f at rest and across ALL scene
+     *     transitions! Both layoutElementState() AND LauncherLayoutTransitionProfile:L4199
+     *     read the exact kerned dtv.getLeft() natively -> 0.0px container-tx mismatch!
+     *   - Returns (postLeft - preLeft) + container.getTranslationX() (0.0f when already laid out).
      */
     public static float syncForSnapshotAndGetOffsetX(View v) {
         if (!(v instanceof DigitalTimeView)) return 0f;
-        ViewParent p = v.getParent();
+        DigitalTimeView dtv = (DigitalTimeView) v;
+        ViewParent p = dtv.getParent();
         if (!(p instanceof DigitalTimeContainer)) return 0f;
         DigitalTimeContainer container = (DigitalTimeContainer) p;
         ViewParent pp = container.getParent();
@@ -1244,6 +1301,7 @@ public final class MiSansColonOneKerningHelper {
             ClockTimeView ctv = (ClockTimeView) pp;
             AnimState st = STATES.get(ctv);
             boolean frozen = (st != null && st.freezeCount > 0);
+            int preLeft = dtv.getLeft();
             if (!frozen) {
                 if (isMiSansFamily(ctv.getConfigFamilyName())) {
                     applyInternal(ctv, false, false, false, true, false, true);
@@ -1251,22 +1309,23 @@ public final class MiSansColonOneKerningHelper {
                     applyInternal(ctv, false, false, false, false, true, true);
                 }
             }
+            int postLeft = dtv.getLeft();
             float tx = container.getTranslationX();
-            if (container == ctv.getTimeMinutesFirstContainer() && Math.abs(tx) > 0.1f) {
-                Log.i(TAG, String.format(Locale.US,
-                        "snapM1: tx=%.1f frozen=%b ctv=%x", tx, frozen, System.identityHashCode(ctv)));
+            int delta = postLeft - preLeft;
+            if (container == ctv.getTimeMinutesFirstContainer()) {
+                AnimState stAfter = STATES.get(ctv);
+                int dxM1 = (stAfter != null) ? stAfter.appliedDx[3] : 0;
+                if (dxM1 != 0 || delta != 0 || Math.abs(tx) > 0.1f) {
+                    Log.i(TAG, String.format(Locale.US,
+                            "snapM1: dx=%d delta=%d tx=%.1f frozen=%b ctv=%x",
+                            dxM1, delta, tx, frozen, System.identityHashCode(ctv)));
+                }
             }
-            return tx;
+            return (float) delta + tx;
         }
         return container.getTranslationX();
     }
 
-    /**
-     * Hooked from SceneTransitionHandler...onTransitionStarted$1.invoke() BEFORE
-     * fixLayoutWithMaxFontStyle and updateTimeSymbolShowState: freezes DigitalTimeContainer.tx
-     * on both from & to so temporary transition colon visibility/layout changes cannot
-     * disturb the snapshotted container offsets mid-flight!
-     */
     public static void onTransitionStart(SingleClockView from, SingleClockView to) {
         ClockTimeView cFrom = (from != null) ? from.getClockTimeView() : null;
         ClockTimeView cTo = (to != null) ? to.getClockTimeView() : null;
@@ -1278,10 +1337,6 @@ public final class MiSansColonOneKerningHelper {
         }
     }
 
-    /**
-     * Hooked from SceneTransitionHandler...onTransitionEnded$1.invoke() AFTER resting
-     * timeSymbol visibility is restored.
-     */
     public static void onTransitionEnd(SingleClockView from, SingleClockView to) {
         ClockTimeView cFrom = (from != null) ? from.getClockTimeView() : null;
         ClockTimeView cTo = (to != null) ? to.getClockTimeView() : null;
@@ -1293,13 +1348,6 @@ public final class MiSansColonOneKerningHelper {
         }
     }
 
-    /**
-     * Hooked from SceneTransitionHandler...sessionObserver$1.onTransitionCancelled():
-     *   - When stillActive==true (LayoutTransitionEngine.transition replacing T1 with T2 at L4221
-     *     BEFORE T2's onTransitionStarted runs at L4358!), ONLY decrement freezeCount WITHOUT
-     *     calling applyInternal so T2's already-snapshotted fromContainer.tx is NEVER clobbered!
-     *   - When stillActive==false (genuine abort with no replacement), unfreeze AND re-sync!
-     */
     public static void onTransitionCancel(SingleClockView from, SingleClockView to, boolean stillActive) {
         ClockTimeView cFrom = (from != null) ? from.getClockTimeView() : null;
         ClockTimeView cTo = (to != null) ? to.getClockTimeView() : null;
@@ -1326,6 +1374,7 @@ public final class MiSansColonOneKerningHelper {
                 st.animator.cancel();
                 st.animator = null;
             }
+            clearContainerTx(getContainers(ctv), st);
             st.freezeCount += delta;
         } else if (delta < 0) {
             if (st != null && st.freezeCount > 0) {
@@ -1341,6 +1390,16 @@ public final class MiSansColonOneKerningHelper {
         }
     }
 
+    private static DigitalTimeContainer[] getContainers(ClockTimeView ctv) {
+        return new DigitalTimeContainer[] {
+                ctv.getTimeHourFirstContainer(),
+                ctv.getTimeHourSecondContainer(),
+                ctv.getTimeSymbolContainer(),
+                ctv.getTimeMinutesFirstContainer(),
+                ctv.getTimeMinutesSecondContainer()
+        };
+    }
+
     private static void applyInternal(
             ClockTimeView ctv,
             boolean allowAnimate,
@@ -1349,13 +1408,7 @@ public final class MiSansColonOneKerningHelper {
             boolean useLaidLeft,
             boolean forceClear,
             boolean forSnapshot) {
-        DigitalTimeContainer[] containers = new DigitalTimeContainer[] {
-                ctv.getTimeHourFirstContainer(),
-                ctv.getTimeHourSecondContainer(),
-                ctv.getTimeSymbolContainer(),
-                ctv.getTimeMinutesFirstContainer(),
-                ctv.getTimeMinutesSecondContainer()
-        };
+        DigitalTimeContainer[] containers = getContainers(ctv);
         DigitalTimeContainer cH1 = containers[0];
         DigitalTimeContainer cH2 = containers[1];
         DigitalTimeContainer cCol = containers[2];
@@ -1375,7 +1428,8 @@ public final class MiSansColonOneKerningHelper {
                     st.animator.cancel();
                     st.animator = null;
                 }
-                applyTxArray(containers, new float[5]);
+                clearContainerTx(containers, st);
+                applyOffsetsImmediate(containers, st, ZERO_DX);
                 STATES.remove(ctv);
             }
             return;
@@ -1402,8 +1456,8 @@ public final class MiSansColonOneKerningHelper {
         String m1Text = getDigitText(cM1);
         boolean isMinuteOne = "1".equals(m1Text);
 
-        float txLeft = 0f;
-        float txRight = 0f;
+        int dxLeft = 0;
+        int dxRight = 0;
         float computedShift = 0f;
 
         if (!ctv.isShowingImageDigits()
@@ -1422,16 +1476,16 @@ public final class MiSansColonOneKerningHelper {
                 if (textSize > 1f) {
                     int topCol = getTopMargin(cCol);
                     int topM1 = getTopMargin(cM1);
-                    int leftCol = getLeftPos(cCol, useLaidLeft);
-                    int leftM1 = getLeftPos(cM1, useLaidLeft);
+                    int leftCol = getRawLeftPos(cCol, 2, st, useLaidLeft);
+                    int leftM1 = getRawLeftPos(cM1, 3, st, useLaidLeft);
                     boolean sameHorizontalRow = (leftM1 == 0 && leftCol == 0)
                             || (Math.abs(topM1 - topCol) <= 0.65f * textSize && leftM1 > leftCol);
                     if (sameHorizontalRow) {
-                        computedShift = computeExactShift(ctv, cH2, cCol, cM1, useLaidLeft, fam, textSize);
+                        computedShift = computeExactShift(ctv, cH2, cCol, cM1, st, useLaidLeft, fam, textSize);
                         if (computedShift > 0.25f) {
                             int ctvW = ctv.getWidth() > 0 ? ctv.getWidth() : ctv.getMeasuredWidth();
-                            int left0 = getLeftPos(cH1, useLaidLeft);
-                            int rightEnd = getLeftPos(cM2, useLaidLeft) + getDigitWidth(cM2);
+                            int left0 = getRawLeftPos(cH1, 0, st, useLaidLeft);
+                            int rightEnd = getRawLeftPos(cM2, 4, st, useLaidLeft) + getDigitWidth(cM2);
                             boolean centered = true;
                             if (ctvW > 0 && rightEnd > 0 && left0 > 0) {
                                 int rightMargin = ctvW - rightEnd;
@@ -1439,12 +1493,13 @@ public final class MiSansColonOneKerningHelper {
                                     centered = false;
                                 }
                             }
+                            int totalPx = Math.round(computedShift);
                             if (centered) {
-                                txLeft = computedShift * 0.5f;
-                                txRight = -computedShift * 0.5f;
+                                dxLeft = totalPx / 2;
+                                dxRight = -(totalPx - dxLeft);
                             } else {
-                                txLeft = 0f;
-                                txRight = -computedShift;
+                                dxLeft = 0;
+                                dxRight = -totalPx;
                             }
                         }
                     }
@@ -1455,14 +1510,14 @@ public final class MiSansColonOneKerningHelper {
         if (Math.abs(computedShift - st.lastLoggedShift) >= 0.5f) {
             st.lastLoggedShift = computedShift;
             Log.i(TAG, String.format(Locale.US,
-                    "shift=%.1f txL=%.1f txR=%.1f m1=%s h2=%s snap=%b fam=%s",
-                    computedShift, txLeft, txRight,
+                    "shift=%.1f dxL=%d dxR=%d m1=%s h2=%s snap=%b fam=%s",
+                    computedShift, dxLeft, dxRight,
                     m1Text != null ? m1Text : "-",
                     getDigitText(cH2) != null ? getDigitText(cH2) : "-",
                     forSnapshot, fam));
         }
 
-        float[] target = new float[] { txLeft, txLeft, txLeft, txRight, txRight };
+        int[] targetDx = new int[] { dxLeft, dxLeft, dxLeft, dxRight, dxRight };
 
         boolean minuteTensChanged = m1Text != null && st.lastMinuteTens != null
                 && !m1Text.equals(st.lastMinuteTens);
@@ -1470,83 +1525,105 @@ public final class MiSansColonOneKerningHelper {
             st.lastMinuteTens = m1Text;
         }
 
+        // Capture each digit's pre-update visual X (dtv.left + transient container.tx)
+        float[] oldVisualX = new float[5];
+        boolean hadLaidOut = false;
         for (int i = 0; i < 5; i++) {
-            if (containers[i] != null) {
-                st.curTx[i] = containers[i].getTranslationX();
+            float curTx = (containers[i] != null) ? containers[i].getTranslationX() : 0f;
+            st.curTx[i] = curTx;
+            DigitalTimeView dtv = (containers[i] != null) ? containers[i].getDigitalTimeView() : null;
+            if (useLaidLeft && st.hasPrevLayoutLeft) {
+                oldVisualX[i] = (float) st.prevLayoutLeft[i] + curTx;
+                hadLaidOut = true;
+            } else if (dtv != null && dtv.getWidth() > 0) {
+                oldVisualX[i] = (float) dtv.getLeft() + curTx;
+                hadLaidOut = true;
+            } else {
+                oldVisualX[i] = (float) (getRawLeftPos(containers[i], i, st, false) + st.appliedDx[i]) + curTx;
             }
+        }
+
+        // Always bake resting kerning directly into DigitalTimeView.left via offsetLeftAndRight()
+        applyOffsetsImmediate(containers, st, targetDx);
+
+        int[] newLayoutLeft = new int[5];
+        boolean anyLaidLeft = false;
+        for (int i = 0; i < 5; i++) {
+            DigitalTimeView dtv = (containers[i] != null) ? containers[i].getDigitalTimeView() : null;
+            if (dtv != null && dtv.getWidth() > 0) {
+                newLayoutLeft[i] = dtv.getLeft();
+                if (newLayoutLeft[i] > 0) anyLaidLeft = true;
+            } else {
+                newLayoutLeft[i] = getRawLeftPos(containers[i], i, st, false) + st.targetDx[i];
+            }
+        }
+        if (anyLaidLeft) {
+            for (int i = 0; i < 5; i++) {
+                st.prevLayoutLeft[i] = newLayoutLeft[i];
+            }
+            st.hasPrevLayoutLeft = true;
         }
 
         if (forSnapshot) {
-            for (int i = 0; i < 5; i++) {
-                st.curTx[i] = target[i];
-                st.startTx[i] = target[i];
-                st.endTx[i] = target[i];
-            }
-            applyTxArray(containers, target);
+            clearContainerTx(containers, st);
             return;
         }
 
-        if (useLaidLeft) {
-            int[] nowLeft = new int[5];
-            boolean anyPos = false;
-            for (int i = 0; i < 5; i++) {
-                nowLeft[i] = getLeftPos(containers[i], true);
-                if (nowLeft[i] > 0) anyPos = true;
-            }
-            if (anyPos) {
-                if (st.hasLaidLeft && (inRolloverWindow || isAnimActive(st))) {
-                    boolean shifted = false;
-                    for (int i = 0; i < 5; i++) {
-                        int d = st.laidLeft[i] - nowLeft[i];
-                        if (d != 0) {
-                            st.startTx[i] += (float) d;
-                            st.curTx[i] += (float) d;
-                            shifted = true;
-                        }
-                        st.laidLeft[i] = nowLeft[i];
-                    }
-                    if (shifted || isAnimActive(st)) {
-                        applyTxArray(containers, st.curTx);
-                        startOrRetargetAnimator(containers, st, target);
-                        return;
-                    }
-                } else {
-                    for (int i = 0; i < 5; i++) {
-                        st.laidLeft[i] = nowLeft[i];
-                    }
-                    st.hasLaidLeft = true;
-                }
-            }
-            if (isAnimActive(st)) {
-                startOrRetargetAnimator(containers, st, target);
-                return;
-            }
-            for (int i = 0; i < 5; i++) {
-                st.curTx[i] = target[i];
-                st.startTx[i] = target[i];
-                st.endTx[i] = target[i];
-            }
-            applyTxArray(containers, target);
-            return;
-        }
-
-        boolean shouldStartAnim = allowAnimate && (forceAnimate || minuteTensChanged);
+        boolean shouldStartAnim = !useLaidLeft && allowAnimate && (forceAnimate || minuteTensChanged);
         if (shouldStartAnim) {
             st.lastRolloverMs = now;
-            startOrRetargetAnimator(containers, st, target);
-            return;
-        }
-        if (isAnimActive(st) || inRolloverWindow) {
-            startOrRetargetAnimator(containers, st, target);
-            return;
         }
 
-        for (int i = 0; i < 5; i++) {
-            st.curTx[i] = target[i];
-            st.startTx[i] = target[i];
-            st.endTx[i] = target[i];
+        boolean animateRollover = hadLaidOut && (shouldStartAnim || isAnimActive(st) || inRolloverWindow);
+        if (animateRollover) {
+            float[] initTx = new float[5];
+            boolean anyDelta = false;
+            for (int i = 0; i < 5; i++) {
+                float d = oldVisualX[i] - (float) newLayoutLeft[i];
+                initTx[i] = d;
+                if (Math.abs(d) > 0.5f) {
+                    anyDelta = true;
+                }
+            }
+            if (anyDelta || isAnimActive(st)) {
+                startOrRetargetToZeroAnimator(containers, st, initTx);
+                return;
+            }
         }
-        applyTxArray(containers, target);
+
+        clearContainerTx(containers, st);
+    }
+
+    private static void applyOffsetsImmediate(
+            DigitalTimeContainer[] containers, AnimState st, int[] newTarget) {
+        for (int i = 0; i < 5; i++) {
+            st.targetDx[i] = newTarget[i];
+            DigitalTimeContainer c = containers[i];
+            if (c == null) continue;
+            DigitalTimeView dtv = c.getDigitalTimeView();
+            if (dtv == null) continue;
+            if (dtv.getWidth() > 0) {
+                int delta = newTarget[i] - st.appliedDx[i];
+                if (delta != 0) {
+                    dtv.offsetLeftAndRight(delta);
+                    st.appliedDx[i] = newTarget[i];
+                    c.invalidate();
+                }
+            }
+        }
+    }
+
+    private static void clearContainerTx(DigitalTimeContainer[] containers, AnimState st) {
+        for (int i = 0; i < 5; i++) {
+            if (st != null) {
+                st.curTx[i] = 0f;
+                st.startTx[i] = 0f;
+            }
+            DigitalTimeContainer c = containers[i];
+            if (c != null && Math.abs(c.getTranslationX()) > 0.001f) {
+                c.setTranslationX(0f);
+            }
+        }
     }
 
     /**
@@ -1561,6 +1638,7 @@ public final class MiSansColonOneKerningHelper {
             DigitalTimeContainer cH2,
             DigitalTimeContainer cCol,
             DigitalTimeContainer cM1,
+            AnimState st,
             boolean useLaidLeft,
             String fam,
             float fallbackTs) {
@@ -1590,9 +1668,9 @@ public final class MiSansColonOneKerningHelper {
             float advCol = m[4];
             float stemL = m[5];
 
-            int leftH2 = getLeftPos(cH2, useLaidLeft);
-            int leftCol = getLeftPos(cCol, useLaidLeft);
-            int leftM1 = getLeftPos(cM1, useLaidLeft);
+            int leftH2 = getRawLeftPos(cH2, 1, st, useLaidLeft);
+            int leftCol = getRawLeftPos(cCol, 2, st, useLaidLeft);
+            int leftM1 = getRawLeftPos(cM1, 3, st, useLaidLeft);
             float gapLeft;
             float gapRight;
             if (tvH2 != null && leftM1 > leftCol && leftCol > leftH2) {
@@ -1694,22 +1772,21 @@ public final class MiSansColonOneKerningHelper {
         return Float.NaN;
     }
 
-    private static void startOrRetargetAnimator(
-            final DigitalTimeContainer[] containers, final AnimState st, float[] target) {
-        boolean same = true;
+    private static void startOrRetargetToZeroAnimator(
+            final DigitalTimeContainer[] containers, final AnimState st, float[] initTx) {
+        boolean anyNonZero = false;
         for (int i = 0; i < 5; i++) {
-            if (Math.abs(st.curTx[i] - target[i]) > 0.5f) {
-                same = false;
+            if (Math.abs(initTx[i]) > 0.5f) {
+                anyNonZero = true;
                 break;
             }
         }
-        if (same && !isAnimActive(st)) {
-            for (int i = 0; i < 5; i++) {
-                st.curTx[i] = target[i];
-                st.startTx[i] = target[i];
-                st.endTx[i] = target[i];
+        if (!anyNonZero) {
+            if (st.animator != null) {
+                st.animator.cancel();
+                st.animator = null;
             }
-            applyTxArray(containers, target);
+            clearContainerTx(containers, st);
             return;
         }
         if (st.animator != null) {
@@ -1717,8 +1794,11 @@ public final class MiSansColonOneKerningHelper {
             st.animator = null;
         }
         for (int i = 0; i < 5; i++) {
-            st.startTx[i] = st.curTx[i];
-            st.endTx[i] = target[i];
+            st.startTx[i] = initTx[i];
+            st.curTx[i] = initTx[i];
+            if (containers[i] != null) {
+                containers[i].setTranslationX(initTx[i]);
+            }
         }
         ValueAnimator va = ValueAnimator.ofFloat(0f, 1f);
         va.setDuration(ANIM_DURATION_MS);
@@ -1727,9 +1807,9 @@ public final class MiSansColonOneKerningHelper {
             @Override
             public void onAnimationUpdate(ValueAnimator animation) {
                 if (st.freezeCount > 0) return;
-                float frac = ((Float) animation.getAnimatedValue()).floatValue();
+                float remain = 1f - ((Float) animation.getAnimatedValue()).floatValue();
                 for (int i = 0; i < 5; i++) {
-                    float v = st.startTx[i] + (st.endTx[i] - st.startTx[i]) * frac;
+                    float v = st.startTx[i] * remain;
                     st.curTx[i] = v;
                     if (containers[i] != null) {
                         containers[i].setTranslationX(v);
@@ -1742,6 +1822,7 @@ public final class MiSansColonOneKerningHelper {
             public void onAnimationEnd(Animator animation) {
                 if (st.animator == animation) {
                     st.animator = null;
+                    clearContainerTx(containers, st);
                 }
             }
 
@@ -1754,14 +1835,6 @@ public final class MiSansColonOneKerningHelper {
         });
         st.animator = va;
         va.start();
-    }
-
-    private static void applyTxArray(DigitalTimeContainer[] containers, float[] tx) {
-        for (int i = 0; i < 5; i++) {
-            if (containers[i] != null) {
-                containers[i].setTranslationX(tx[i]);
-            }
-        }
     }
 
     private static boolean isAnimActive(AnimState st) {
@@ -1808,18 +1881,19 @@ public final class MiSansColonOneKerningHelper {
         return (w > 0) ? w : dtv.getMeasuredWidth();
     }
 
-    private static int getLeftPos(DigitalTimeContainer c, boolean useLaidLeft) {
+    private static int getRawLeftPos(DigitalTimeContainer c, int idx, AnimState st, boolean useLaidLeft) {
         if (c == null) return 0;
         DigitalTimeView dtv = c.getDigitalTimeView();
         if (dtv == null) return 0;
+        int applied = (st != null) ? st.appliedDx[idx] : 0;
         if (useLaidLeft && dtv.getWidth() > 0) {
-            return dtv.getLeft();
+            return dtv.getLeft() - applied;
         }
         ViewGroup.LayoutParams lp = dtv.getLayoutParams();
         if (lp instanceof FrameLayout.LayoutParams) {
             return ((FrameLayout.LayoutParams) lp).leftMargin;
         }
-        return dtv.getLeft();
+        return dtv.getLeft() - applied;
     }
 
     private static int getTopMargin(DigitalTimeContainer c) {
@@ -2748,6 +2822,26 @@ def patch_clock_time_view(path: str):
     print("  [OK] Hooked ClockTimeView (initClockTypeFace + onLayout)")
 
 
+def patch_digital_time_container(path: str):
+    """Hook DigitalTimeContainer.onLayout to re-apply DigitalTimeView.offsetLeftAndRight before frame 0."""
+    txt = open(path, "r", encoding="utf-8").read()
+    assert ".method protected onLayout(" not in txt, "DigitalTimeContainer already defines onLayout!"
+    method = """
+
+.method protected onLayout(ZIIII)V
+    .registers 6
+
+    invoke-super/range {p0 .. p5}, Lcom/oplus/keyguard/clock/digital/widget/MyCustomizedFrameLayout;->onLayout(ZIIII)V
+
+    invoke-static {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->onContainerLayout(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)V
+
+    return-void
+.end method
+"""
+    open(path, "w", encoding="utf-8").write(txt.rstrip() + method)
+    print("  [OK] Hooked DigitalTimeContainer.onLayout -> MiSansColonOneKerningHelper.onContainerLayout (zero container.tx!)")
+
+
 def build():
     assert os.path.isfile(LIVE_BASE), f"Missing stock APK: {LIVE_BASE}"
     assert os.path.isfile(FONT4_TTF), f"Missing Font #4 TTF: {FONT4_TTF}"
@@ -2855,6 +2949,7 @@ def build():
     patch_digital_clock_impl(os.path.join(s2, "com/oplus/keyguard/clock/digital/DigitalClockImpl.smali"))
     patch_style_config_logic(os.path.join(s2, "com/oplus/keyguard/clock/digital/domain/model/logic/StyleConfigLogic.smali"))
     patch_clock_time_view(os.path.join(s2, "com/oplus/keyguard/clock/digital/ui/view/ClockTimeView.smali"))
+    patch_digital_time_container(os.path.join(s2, "com/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer.smali"))
 
     if PATCH_DIR:
         write_patches(snap, s1, s2)
@@ -2953,7 +3048,7 @@ def build():
 
 
 
-PATCH_TARGETS = [('s1', 'com/oplus/keyguard/clock/common/util/CommonUtils.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/DigitalClockStyleConfigCompatEx.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/layouttransition/DigitalClockLayoutTransitionAssembler.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionStarted$1.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionEnded$1.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/FontTypefaceCache.smali'), ('s2', 'com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfigTypeAdapter.smali'), ('s2', 'com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/state/ClockViewRootState.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/DigitalClockHandleLayoutMetrics.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ClockPositionDragLayoutConfigAdapter.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/StyleWidgetExKt.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/KeyguardBigViewLayoutHandler.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/AodViewLayoutHandler.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/ClockTypeFaceMetricsBuilderEx.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/TextFontHeightUtil.smali'), ('s2', 'com/oplus/keyguard/clock/digital/DigitalClockImpl.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/model/logic/StyleConfigLogic.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/view/ClockTimeView.smali')]
+PATCH_TARGETS = [('s1', 'com/oplus/keyguard/clock/common/util/CommonUtils.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/DigitalClockStyleConfigCompatEx.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/layouttransition/DigitalClockLayoutTransitionAssembler.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionStarted$1.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1$onTransitionEnded$1.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/SceneTransitionHandler$runSceneLayoutTransition$sessionObserver$1.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/FontTypefaceCache.smali'), ('s2', 'com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfigTypeAdapter.smali'), ('s2', 'com/oplus/keyguard/clock/digital/config/DigitalClockStyleConfig.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/state/ClockViewRootState.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/DigitalClockHandleLayoutMetrics.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ClockPositionDragLayoutConfigAdapter.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/StyleWidgetExKt.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/model/logic/StyleWidgetLogic.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/KeyguardBigViewLayoutHandler.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/pipeline/handler/AodViewLayoutHandler.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/ext/ClockTypeFaceMetricsBuilderEx.smali'), ('s2', 'com/oplus/keyguard/clock/digital/util/TextFontHeightUtil.smali'), ('s2', 'com/oplus/keyguard/clock/digital/DigitalClockImpl.smali'), ('s2', 'com/oplus/keyguard/clock/digital/domain/model/logic/StyleConfigLogic.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/view/ClockTimeView.smali'), ('s2', 'com/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer.smali')]
 STAGE0_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "stage0")
 _LINE_DIRECTIVE = re.compile(r"^\s*\.line \d+\s*$")
 

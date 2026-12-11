@@ -43,8 +43,18 @@
 
 .field private static final TAG:Ljava/lang/String; = "MiSansColonOneKerning"
 
+.field private static final ZERO_DX:[I
+
 
 # direct methods
+.method static bridge synthetic -$$Nest$smclearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
+    .registers 2
+
+    invoke-static {p0, p1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->clearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
+
+    return-void
+.end method
+
 .method static constructor <clinit>()V
     .registers 4
 
@@ -61,14 +71,21 @@
 
     sput-object v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->EASE_OUT:Landroid/view/animation/PathInterpolator;
 
-    .line 37
+    .line 36
+    const/4 v0, 0x5
+
+    new-array v0, v0, [I
+
+    sput-object v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->ZERO_DX:[I
+
+    .line 38
     new-instance v0, Ljava/util/WeakHashMap;
 
     invoke-direct {v0}, Ljava/util/WeakHashMap;-><init>()V
 
     sput-object v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
-    .line 39
+    .line 40
     new-instance v0, Landroid/util/LruCache;
 
     const/16 v1, 0x80
@@ -83,1204 +100,1199 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 55
+    .line 57
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
 .method private static applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
-    .registers 35
-
-    .line 244
-    move-object/from16 v0, p0
-
-    move/from16 v4, p4
-
-    const/4 v7, 0x5
-
-    new-array v8, v7, [Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
-
-    .line 245
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeHourFirstContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
-
-    move-result-object v1
-
-    const/4 v9, 0x0
-
-    aput-object v1, v8, v9
-
-    .line 246
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeHourSecondContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
-
-    move-result-object v1
-
-    const/4 v10, 0x1
-
-    aput-object v1, v8, v10
-
-    .line 247
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeSymbolContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
-
-    move-result-object v1
-
-    const/4 v11, 0x2
-
-    aput-object v1, v8, v11
-
-    .line 248
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeMinutesFirstContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
-
-    move-result-object v1
-
-    const/4 v12, 0x3
-
-    aput-object v1, v8, v12
-
-    .line 249
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeMinutesSecondContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
-
-    move-result-object v1
-
-    const/4 v13, 0x4
-
-    aput-object v1, v8, v13
-
-    .line 251
-    aget-object v14, v8, v9
-
-    .line 252
-    aget-object v1, v8, v10
-
-    .line 253
-    aget-object v2, v8, v11
-
-    .line 254
-    aget-object v3, v8, v12
-
-    .line 255
-    aget-object v15, v8, v13
-
-    .line 257
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
-
-    move-result-object v5
-
-    .line 258
-    invoke-static {v5}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isMiSansFamily(Ljava/lang/String;)Z
-
-    move-result v6
-
-    .line 259
-    move/from16 v23, v9
-
-    sget-object v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
-
-    invoke-virtual {v9, v0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v9
-
-    check-cast v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
-
-    .line 261
-    move/from16 v24, v11
-
-    const/4 v11, 0x0
-
-    if-eqz v6, :cond_328
-
-    if-eqz p5, :cond_4f
-
-    goto/16 :goto_328
-
-    .line 276
-    :cond_4f
-    if-nez v9, :cond_5b
-
-    .line 277
-    new-instance v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
-
-    invoke-direct {v9, v11}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;-><init>(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper-IA;)V
-
-    .line 278
-    sget-object v6, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
-
-    invoke-virtual {v6, v0, v9}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    .line 280
-    :cond_5b
-    iget v6, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
-
-    if-lez v6, :cond_60
-
-    .line 281
-    return-void
-
-    .line 283
-    :cond_60
-    if-eqz p6, :cond_6d
-
-    iget-object v6, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    if-eqz v6, :cond_6d
-
-    .line 284
-    iget-object v6, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    invoke-virtual {v6}, Landroid/animation/ValueAnimator;->cancel()V
-
-    .line 285
-    iput-object v11, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    .line 288
-    :cond_6d
-    move/from16 v25, v12
-
-    move/from16 v26, v13
-
-    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
-
-    move-result-wide v12
-
-    .line 289
-    move/from16 v27, v10
-
-    iget-wide v10, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastRolloverMs:J
-
-    sub-long v10, v12, v10
-
-    const-wide/16 v16, 0xa0
-
-    cmp-long v6, v10, v16
-
-    if-gtz v6, :cond_84
-
-    move/from16 v10, v27
-
-    goto :goto_86
-
-    :cond_84
-    move/from16 v10, v23
-
-    .line 290
-    :goto_86
-    if-eqz p3, :cond_91
-
-    invoke-static {v9}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
-
-    move-result v6
-
-    if-nez v6, :cond_90
-
-    if-eqz v10, :cond_91
-
-    .line 291
-    :cond_90
-    return-void
-
-    .line 294
-    :cond_91
-    invoke-static {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
-
-    move-result-object v11
-
-    .line 295
-    const-string v6, "1"
-
-    invoke-virtual {v6, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v6
-
-    .line 297
-    nop
-
-    .line 298
-    nop
-
-    .line 299
-    nop
-
-    .line 301
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->isShowingImageDigits()Z
-
-    move-result v16
-
-    const/high16 v17, 0x3f000000    # 0.5f
-
-    const/16 v18, 0x0
-
-    if-nez v16, :cond_19f
-
-    .line 302
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->isCenterVerticalStyle()Z
-
-    move-result v16
-
-    if-nez v16, :cond_19c
-
-    if-eqz v2, :cond_19c
+    .registers 30
 
     .line 303
-    invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getVisibility()I
+    move-object/from16 v0, p0
 
-    move-result v16
+    move/from16 v5, p4
 
-    if-nez v16, :cond_199
+    invoke-static {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getContainers(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
 
-    if-eqz v3, :cond_199
+    move-result-object v8
 
     .line 304
-    invoke-virtual {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getVisibility()I
+    const/4 v9, 0x0
 
-    move-result v16
+    aget-object v10, v8, v9
 
-    if-nez v16, :cond_196
+    .line 305
+    const/4 v11, 0x1
 
-    if-eqz v6, :cond_196
+    aget-object v1, v8, v11
 
     .line 306
-    invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
+    const/4 v2, 0x2
 
-    move-result-object v6
+    aget-object v3, v8, v2
 
     .line 307
-    invoke-virtual {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
+    const/4 v4, 0x3
 
-    move-result-object v16
+    aget-object v6, v8, v4
 
     .line 308
-    if-eqz v6, :cond_e2
+    const/4 v12, 0x4
 
-    if-eqz v16, :cond_e2
-
-    .line 309
-    invoke-virtual {v6}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getVisibility()I
-
-    move-result v16
-
-    if-nez v16, :cond_e2
-
-    if-nez p6, :cond_df
+    aget-object v13, v8, v12
 
     .line 310
-    invoke-virtual {v6}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getAlpha()F
+    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
 
-    move-result v6
-
-    const v16, 0x3c23d70a    # 0.01f
-
-    cmpl-float v6, v6, v16
-
-    if-lez v6, :cond_e2
-
-    :cond_df
-    move/from16 v6, v27
-
-    goto :goto_e4
-
-    :cond_e2
-    move/from16 v6, v23
+    move-result-object v20
 
     .line 311
-    :goto_e4
-    if-eqz v6, :cond_193
-
-    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getLayoutDirection()I
-
-    move-result v6
-
-    if-nez v6, :cond_193
-
-    .line 312
-    invoke-static {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitTextSize(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)F
-
-    move-result v6
-
-    .line 313
-    cmpg-float v16, v6, v18
-
-    if-gtz v16, :cond_f8
-
-    invoke-static {v14}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitTextSize(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)F
-
-    move-result v6
-
-    .line 314
-    :cond_f8
-    const/high16 v16, 0x3f800000    # 1.0f
-
-    cmpl-float v16, v6, v16
-
-    if-lez v16, :cond_190
-
-    .line 315
-    invoke-static {v2}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getTopMargin(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
-
-    move-result v16
-
-    .line 316
-    invoke-static {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getTopMargin(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
-
-    move-result v19
-
-    .line 317
-    invoke-static {v2, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
+    invoke-static/range {v20 .. v20}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isMiSansFamily(Ljava/lang/String;)Z
 
     move-result v7
 
-    .line 318
-    invoke-static {v3, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
+    .line 312
+    sget-object v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
-    move-result v0
+    invoke-virtual {v14, v0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 319
-    if-nez v0, :cond_116
+    move-result-object v14
 
-    if-eqz v7, :cond_113
+    check-cast v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
-    goto :goto_116
+    .line 314
+    const/4 v15, 0x0
 
-    :cond_113
-    move-object/from16 v16, v1
+    if-eqz v7, :cond_2d5
 
-    goto :goto_12a
+    if-eqz p5, :cond_2f
 
-    :cond_116
-    :goto_116
-    sub-int v19, v19, v16
+    move-object v1, v15
 
-    .line 320
-    move-object/from16 v16, v1
+    goto/16 :goto_2d6
 
-    invoke-static/range {v19 .. v19}, Ljava/lang/Math;->abs(I)I
+    .line 330
+    :cond_2f
+    if-nez v14, :cond_3b
 
-    move-result v1
+    .line 331
+    new-instance v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
-    int-to-float v1, v1
+    invoke-direct {v14, v15}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;-><init>(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper-IA;)V
 
-    const v19, 0x3f266666    # 0.65f
+    .line 332
+    sget-object v7, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
-    mul-float v19, v19, v6
+    invoke-virtual {v7, v0, v14}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    cmpg-float v1, v1, v19
+    .line 334
+    :cond_3b
+    iget v7, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
 
-    if-gtz v1, :cond_12d
+    if-lez v7, :cond_40
 
-    if-le v0, v7, :cond_12d
+    .line 335
+    return-void
 
-    :goto_12a
-    move/from16 v0, v27
+    .line 337
+    :cond_40
+    if-eqz p6, :cond_4d
 
-    goto :goto_12f
+    iget-object v7, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    :cond_12d
-    move/from16 v0, v23
+    if-eqz v7, :cond_4d
 
-    .line 321
-    :goto_12f
-    if-eqz v0, :cond_1a1
+    .line 338
+    iget-object v7, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    .line 322
-    move-object/from16 v0, p0
+    invoke-virtual {v7}, Landroid/animation/ValueAnimator;->cancel()V
 
-    move-object/from16 v1, v16
+    .line 339
+    iput-object v15, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    invoke-static/range {v0 .. v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->computeExactShift(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ZLjava/lang/String;F)F
+    .line 342
+    :cond_4d
+    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J
+
+    move-result-wide v11
+
+    .line 343
+    move-object/from16 v17, v10
+
+    iget-wide v9, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastRolloverMs:J
+
+    sub-long v9, v11, v9
+
+    const-wide/16 v18, 0xa0
+
+    cmp-long v7, v9, v18
+
+    if-gtz v7, :cond_5f
+
+    const/4 v9, 0x1
+
+    goto :goto_60
+
+    :cond_5f
+    const/4 v9, 0x0
+
+    .line 344
+    :goto_60
+    if-eqz p3, :cond_6b
+
+    invoke-static {v14}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
+
+    move-result v7
+
+    if-nez v7, :cond_6a
+
+    if-eqz v9, :cond_6b
+
+    .line 345
+    :cond_6a
+    return-void
+
+    .line 348
+    :cond_6b
+    invoke-static {v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
+
+    move-result-object v10
+
+    .line 349
+    const-string v7, "1"
+
+    invoke-virtual {v7, v10}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    .line 351
+    nop
+
+    .line 352
+    nop
+
+    .line 353
+    nop
+
+    .line 355
+    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->isShowingImageDigits()Z
+
+    move-result v18
+
+    const/16 v22, 0x0
+
+    if-nez v18, :cond_16b
+
+    .line 356
+    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->isCenterVerticalStyle()Z
+
+    move-result v18
+
+    if-nez v18, :cond_169
+
+    if-eqz v3, :cond_169
+
+    .line 357
+    invoke-virtual {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getVisibility()I
+
+    move-result v18
+
+    if-nez v18, :cond_167
+
+    if-eqz v6, :cond_167
+
+    .line 358
+    invoke-virtual {v6}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getVisibility()I
+
+    move-result v18
+
+    if-nez v18, :cond_165
+
+    if-eqz v7, :cond_165
+
+    .line 360
+    invoke-virtual {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
+
+    move-result-object v7
+
+    .line 361
+    invoke-virtual {v6}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
+
+    move-result-object v18
+
+    .line 362
+    if-eqz v7, :cond_b9
+
+    if-eqz v18, :cond_b9
+
+    .line 363
+    invoke-virtual {v7}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getVisibility()I
+
+    move-result v18
+
+    if-nez v18, :cond_b9
+
+    if-nez p6, :cond_b7
+
+    .line 364
+    invoke-virtual {v7}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getAlpha()F
+
+    move-result v7
+
+    const v18, 0x3c23d70a    # 0.01f
+
+    cmpl-float v7, v7, v18
+
+    if-lez v7, :cond_b9
+
+    :cond_b7
+    const/4 v7, 0x1
+
+    goto :goto_ba
+
+    :cond_b9
+    const/4 v7, 0x0
+
+    .line 365
+    :goto_ba
+    if-eqz v7, :cond_163
+
+    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getLayoutDirection()I
+
+    move-result v7
+
+    if-nez v7, :cond_163
+
+    .line 366
+    invoke-static {v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitTextSize(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)F
+
+    move-result v7
+
+    .line 367
+    cmpg-float v18, v7, v22
+
+    if-gtz v18, :cond_ce
+
+    invoke-static/range {v17 .. v17}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitTextSize(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)F
+
+    move-result v7
+
+    .line 368
+    :cond_ce
+    const/high16 v18, 0x3f800000    # 1.0f
+
+    cmpl-float v18, v7, v18
+
+    if-lez v18, :cond_161
+
+    .line 369
+    invoke-static {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getTopMargin(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
+
+    move-result v18
+
+    .line 370
+    invoke-static {v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getTopMargin(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
+
+    move-result v19
+
+    .line 371
+    invoke-static {v3, v2, v14, v5}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
 
     move-result v2
 
-    .line 323
-    const/high16 v1, 0x3e800000    # 0.25f
+    .line 372
+    invoke-static {v6, v4, v14, v5}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
 
-    cmpl-float v1, v2, v1
+    move-result v4
 
-    if-lez v1, :cond_18c
+    .line 373
+    if-nez v4, :cond_e8
 
-    .line 324
+    if-eqz v2, :cond_fa
+
+    :cond_e8
+    sub-int v19, v19, v18
+
+    .line 374
+    invoke-static/range {v19 .. v19}, Ljava/lang/Math;->abs(I)I
+
+    move-result v15
+
+    int-to-float v15, v15
+
+    const v19, 0x3f266666    # 0.65f
+
+    mul-float v19, v19, v7
+
+    cmpg-float v15, v15, v19
+
+    if-gtz v15, :cond_fc
+
+    if-le v4, v2, :cond_fc
+
+    :cond_fa
+    const/4 v2, 0x1
+
+    goto :goto_fd
+
+    :cond_fc
+    const/4 v2, 0x0
+
+    .line 375
+    :goto_fd
+    if-eqz v2, :cond_15f
+
+    .line 376
+    move-object v2, v3
+
+    move-object v3, v6
+
+    move-object v4, v14
+
+    move-object/from16 v6, v20
+
+    invoke-static/range {v0 .. v7}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->computeExactShift(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;ZLjava/lang/String;F)F
+
+    move-result v2
+
+    .line 377
+    const/high16 v3, 0x3e800000    # 0.25f
+
+    cmpl-float v3, v2, v3
+
+    if-lez v3, :cond_15c
+
+    .line 378
     invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getWidth()I
 
-    move-result v1
+    move-result v3
 
-    if-lez v1, :cond_14a
+    if-lez v3, :cond_119
 
     invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getWidth()I
 
     move-result v0
 
-    goto :goto_14e
+    goto :goto_11d
 
-    :cond_14a
+    :cond_119
     invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getMeasuredWidth()I
 
     move-result v0
 
-    .line 325
-    :goto_14e
-    invoke-static {v14, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
+    .line 379
+    :goto_11d
+    move-object/from16 v3, v17
 
-    move-result v1
+    const/4 v6, 0x0
 
-    .line 326
-    invoke-static {v15, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
+    invoke-static {v3, v6, v4, v5}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
 
     move-result v3
 
-    invoke-static {v15}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitWidth(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
+    .line 380
+    const/4 v6, 0x4
+
+    invoke-static {v13, v6, v4, v5}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
 
     move-result v6
 
-    add-int/2addr v3, v6
+    invoke-static {v13}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitWidth(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
 
-    .line 327
+    move-result v7
+
+    add-int/2addr v6, v7
+
+    .line 381
     nop
 
-    .line 328
-    if-lez v0, :cond_179
+    .line 382
+    if-lez v0, :cond_14b
 
-    if-lez v3, :cond_179
+    if-lez v6, :cond_14b
 
-    if-lez v1, :cond_179
+    if-lez v3, :cond_14b
 
-    .line 329
-    sub-int v3, v0, v3
+    .line 383
+    sub-int v6, v0, v6
 
-    .line 330
-    sub-int v6, v1, v3
+    .line 384
+    sub-int v7, v3, v6
 
-    invoke-static {v6}, Ljava/lang/Math;->abs(I)I
+    invoke-static {v7}, Ljava/lang/Math;->abs(I)I
 
-    move-result v6
+    move-result v7
 
-    int-to-float v6, v6
+    int-to-float v7, v7
 
-    const v7, 0x3e3851ec    # 0.18f
+    const v13, 0x3e3851ec    # 0.18f
 
     int-to-float v0, v0
 
-    mul-float/2addr v0, v7
+    mul-float/2addr v0, v13
 
-    cmpl-float v0, v6, v0
+    cmpl-float v0, v7, v0
 
-    if-lez v0, :cond_179
+    if-lez v0, :cond_14b
 
-    if-ge v1, v3, :cond_179
+    if-ge v3, v6, :cond_14b
 
-    .line 331
-    move/from16 v0, v23
+    .line 385
+    const/4 v0, 0x0
 
-    goto :goto_17b
+    goto :goto_14c
 
-    .line 334
-    :cond_179
-    move/from16 v0, v27
+    .line 388
+    :cond_14b
+    const/4 v0, 0x1
 
-    :goto_17b
-    if-eqz v0, :cond_186
-
-    .line 335
-    mul-float v18, v2, v17
-
-    .line 336
-    neg-float v0, v2
-
-    mul-float v0, v0, v17
-
-    move v1, v0
-
-    move/from16 v0, v18
-
-    goto :goto_1a5
-
-    .line 338
-    :cond_186
-    nop
-
-    .line 339
-    neg-float v0, v2
-
-    move v1, v0
-
-    move/from16 v0, v18
-
-    goto :goto_1a5
-
-    .line 323
-    :cond_18c
-    move/from16 v0, v18
-
-    move v1, v0
-
-    goto :goto_1a5
-
-    .line 314
-    :cond_190
-    move-object/from16 v16, v1
-
-    goto :goto_1a1
-
-    .line 311
-    :cond_193
-    move-object/from16 v16, v1
-
-    goto :goto_1a1
-
-    .line 304
-    :cond_196
-    move-object/from16 v16, v1
-
-    goto :goto_1a1
-
-    .line 303
-    :cond_199
-    move-object/from16 v16, v1
-
-    goto :goto_1a1
-
-    .line 302
-    :cond_19c
-    move-object/from16 v16, v1
-
-    goto :goto_1a1
-
-    .line 301
-    :cond_19f
-    move-object/from16 v16, v1
-
-    .line 347
-    :cond_1a1
-    :goto_1a1
-    move/from16 v0, v18
-
-    move v1, v0
-
-    move v2, v1
-
-    :goto_1a5
-    iget v3, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastLoggedShift:F
-
-    sub-float v3, v2, v3
-
-    invoke-static {v3}, Ljava/lang/Math;->abs(F)F
+    :goto_14c
+    invoke-static {v2}, Ljava/lang/Math;->round(F)I
 
     move-result v3
 
-    cmpl-float v3, v3, v17
+    .line 389
+    if-eqz v0, :cond_157
 
-    if-ltz v3, :cond_1ed
+    .line 390
+    div-int/lit8 v0, v3, 0x2
 
-    .line 348
-    iput v2, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastLoggedShift:F
+    .line 391
+    sub-int/2addr v3, v0
 
-    .line 349
-    sget-object v3, Ljava/util/Locale;->US:Ljava/util/Locale;
+    neg-int v3, v3
 
-    .line 351
-    invoke-static {v2}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    goto :goto_170
 
-    move-result-object v2
+    .line 393
+    :cond_157
+    nop
 
-    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    .line 394
+    neg-int v0, v3
 
-    move-result-object v17
+    move v3, v0
 
-    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    const/4 v0, 0x0
 
-    move-result-object v18
+    goto :goto_170
 
-    .line 352
-    const-string v6, "-"
+    .line 377
+    :cond_15c
+    const/4 v0, 0x0
 
-    if-eqz v11, :cond_1c8
+    const/4 v3, 0x0
 
-    move-object/from16 v19, v11
+    goto :goto_170
 
-    goto :goto_1ca
+    .line 375
+    :cond_15f
+    move-object v4, v14
 
-    :cond_1c8
-    move-object/from16 v19, v6
+    goto :goto_16c
 
-    .line 353
-    :goto_1ca
-    invoke-static/range {v16 .. v16}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
+    .line 368
+    :cond_161
+    move-object v4, v14
 
-    move-result-object v7
+    goto :goto_16c
 
-    if-eqz v7, :cond_1d4
+    .line 365
+    :cond_163
+    move-object v4, v14
 
-    invoke-static/range {v16 .. v16}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
+    goto :goto_16c
 
-    move-result-object v6
+    .line 358
+    :cond_165
+    move-object v4, v14
 
-    :cond_1d4
-    move-object/from16 v20, v6
-
-    .line 354
-    invoke-static/range {p6 .. p6}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
-
-    move-result-object v21
-
-    move-object/from16 v16, v2
-
-    move-object/from16 v22, v5
-
-    filled-new-array/range {v16 .. v22}, [Ljava/lang/Object;
-
-    move-result-object v2
-
-    .line 349
-    const-string v5, "shift=%.1f txL=%.1f txR=%.1f m1=%s h2=%s snap=%b fam=%s"
-
-    invoke-static {v3, v5, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object v2
-
-    const-string v3, "MiSansColonOneKerning"
-
-    invoke-static {v3, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    goto :goto_16c
 
     .line 357
-    :cond_1ed
+    :cond_167
+    move-object v4, v14
+
+    goto :goto_16c
+
+    .line 356
+    :cond_169
+    move-object v4, v14
+
+    goto :goto_16c
+
+    .line 355
+    :cond_16b
+    move-object v4, v14
+
+    .line 402
+    :goto_16c
+    move/from16 v2, v22
+
+    const/4 v0, 0x0
+
+    const/4 v3, 0x0
+
+    :goto_170
+    iget v6, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastLoggedShift:F
+
+    sub-float v6, v2, v6
+
+    invoke-static {v6}, Ljava/lang/Math;->abs(F)F
+
+    move-result v6
+
+    const/high16 v7, 0x3f000000    # 0.5f
+
+    cmpl-float v6, v6, v7
+
+    if-ltz v6, :cond_1b8
+
+    .line 403
+    iput v2, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastLoggedShift:F
+
+    .line 404
+    sget-object v6, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    .line 406
+    invoke-static {v2}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object v14
+
+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v15
+
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v16
+
+    .line 407
+    const-string v2, "-"
+
+    if-eqz v10, :cond_195
+
+    move-object/from16 v17, v10
+
+    goto :goto_197
+
+    :cond_195
+    move-object/from16 v17, v2
+
+    .line 408
+    :goto_197
+    invoke-static {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
+
+    move-result-object v13
+
+    if-eqz v13, :cond_1a1
+
+    invoke-static {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
+
+    move-result-object v2
+
+    .line 409
+    :cond_1a1
+    invoke-static/range {p6 .. p6}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v19
+
+    move-object/from16 v18, v2
+
+    const/4 v1, 0x0
+
+    filled-new-array/range {v14 .. v20}, [Ljava/lang/Object;
+
+    move-result-object v2
+
+    .line 404
+    const-string v13, "shift=%.1f dxL=%d dxR=%d m1=%s h2=%s snap=%b fam=%s"
+
+    invoke-static {v6, v13, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v6, "MiSansColonOneKerning"
+
+    invoke-static {v6, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :goto_1b9
+
+    .line 402
+    :cond_1b8
+    const/4 v1, 0x0
+
+    .line 412
+    :goto_1b9
+    filled-new-array {v0, v0, v0, v3, v3}, [I
+
+    move-result-object v0
+
+    .line 414
+    if-eqz v10, :cond_1cd
+
+    iget-object v2, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastMinuteTens:Ljava/lang/String;
+
+    if-eqz v2, :cond_1cd
+
+    iget-object v2, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastMinuteTens:Ljava/lang/String;
+
+    .line 415
+    invoke-virtual {v10, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_1cd
+
+    const/4 v6, 0x1
+
+    goto :goto_1ce
+
+    :cond_1cd
+    const/4 v6, 0x0
+
+    .line 416
+    :goto_1ce
+    if-eqz v10, :cond_1d2
+
+    .line 417
+    iput-object v10, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastMinuteTens:Ljava/lang/String;
+
+    .line 421
+    :cond_1d2
     const/4 v2, 0x5
 
     new-array v3, v2, [F
 
-    aput v0, v3, v23
+    .line 422
+    nop
 
-    aput v0, v3, v27
+    .line 423
+    const/4 v10, 0x0
 
-    aput v0, v3, v24
+    const/4 v13, 0x0
 
-    aput v1, v3, v25
+    :goto_1d8
+    if-ge v10, v2, :cond_232
 
-    aput v1, v3, v26
+    .line 424
+    aget-object v14, v8, v10
 
-    .line 359
-    if-eqz v11, :cond_20b
+    if-eqz v14, :cond_1e5
 
-    iget-object v0, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastMinuteTens:Ljava/lang/String;
+    aget-object v14, v8, v10
 
-    if-eqz v0, :cond_20b
+    invoke-virtual {v14}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getTranslationX()F
 
-    iget-object v0, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastMinuteTens:Ljava/lang/String;
+    move-result v14
 
-    .line 360
-    invoke-virtual {v11, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    goto :goto_1e7
 
-    move-result v0
+    :cond_1e5
+    move/from16 v14, v22
 
-    if-nez v0, :cond_20b
+    .line 425
+    :goto_1e7
+    iget-object v15, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
 
-    move/from16 v0, v27
+    aput v14, v15, v10
 
-    goto :goto_20d
+    .line 426
+    aget-object v15, v8, v10
 
+    if-eqz v15, :cond_1f6
+
+    aget-object v15, v8, v10
+
+    invoke-virtual {v15}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
+
+    move-result-object v15
+
+    goto :goto_1f7
+
+    :cond_1f6
+    move-object v15, v1
+
+    .line 427
+    :goto_1f7
+    if-eqz v5, :cond_209
+
+    move/from16 p0, v7
+
+    iget-boolean v7, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->hasPrevLayoutLeft:Z
+
+    if-eqz v7, :cond_20b
+
+    .line 428
+    iget-object v7, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->prevLayoutLeft:[I
+
+    aget v7, v7, v10
+
+    int-to-float v7, v7
+
+    add-float/2addr v7, v14
+
+    aput v7, v3, v10
+
+    .line 429
+    const/4 v13, 0x1
+
+    goto :goto_22d
+
+    .line 427
+    :cond_209
+    move/from16 p0, v7
+
+    .line 430
     :cond_20b
-    move/from16 v0, v23
+    if-eqz v15, :cond_21d
 
-    .line 361
-    :goto_20d
-    if-eqz v11, :cond_211
+    invoke-virtual {v15}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getWidth()I
 
-    .line 362
-    iput-object v11, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastMinuteTens:Ljava/lang/String;
+    move-result v7
 
-    .line 365
-    :cond_211
-    move/from16 v1, v23
+    if-lez v7, :cond_21d
 
-    :goto_213
-    const/4 v2, 0x5
+    .line 431
+    invoke-virtual {v15}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getLeft()I
 
-    if-ge v1, v2, :cond_227
+    move-result v7
 
-    .line 366
-    aget-object v2, v8, v1
+    int-to-float v7, v7
 
-    if-eqz v2, :cond_224
+    add-float/2addr v7, v14
 
-    .line 367
-    iget-object v2, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
+    aput v7, v3, v10
 
-    aget-object v5, v8, v1
+    .line 432
+    const/4 v13, 0x1
 
-    invoke-virtual {v5}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getTranslationX()F
+    goto :goto_22d
+
+    .line 434
+    :cond_21d
+    aget-object v7, v8, v10
+
+    const/4 v15, 0x0
+
+    invoke-static {v7, v10, v4, v15}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
+
+    move-result v7
+
+    iget-object v15, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->appliedDx:[I
+
+    aget v15, v15, v10
+
+    add-int/2addr v7, v15
+
+    int-to-float v7, v7
+
+    add-float/2addr v7, v14
+
+    aput v7, v3, v10
+
+    .line 423
+    :goto_22d
+    add-int/lit8 v10, v10, 0x1
+
+    move/from16 v7, p0
+
+    goto :goto_1d8
+
+    .line 439
+    :cond_232
+    move/from16 p0, v7
+
+    invoke-static {v8, v4, v0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyOffsetsImmediate([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[I)V
+
+    .line 441
+    new-array v0, v2, [I
+
+    .line 442
+    nop
+
+    .line 443
+    const/4 v7, 0x0
+
+    const/4 v10, 0x0
+
+    :goto_23c
+    if-ge v7, v2, :cond_26f
+
+    .line 444
+    aget-object v14, v8, v7
+
+    if-eqz v14, :cond_249
+
+    aget-object v14, v8, v7
+
+    invoke-virtual {v14}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
+
+    move-result-object v15
+
+    goto :goto_24a
+
+    :cond_249
+    move-object v15, v1
+
+    .line 445
+    :goto_24a
+    if-eqz v15, :cond_25e
+
+    invoke-virtual {v15}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getWidth()I
+
+    move-result v14
+
+    if-lez v14, :cond_25e
+
+    .line 446
+    invoke-virtual {v15}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getLeft()I
+
+    move-result v14
+
+    aput v14, v0, v7
+
+    .line 447
+    aget v14, v0, v7
+
+    if-lez v14, :cond_26c
+
+    const/4 v10, 0x1
+
+    goto :goto_26c
+
+    .line 449
+    :cond_25e
+    aget-object v14, v8, v7
+
+    const/4 v15, 0x0
+
+    invoke-static {v14, v7, v4, v15}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
+
+    move-result v14
+
+    iget-object v15, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->targetDx:[I
+
+    aget v15, v15, v7
+
+    add-int/2addr v14, v15
+
+    aput v14, v0, v7
+
+    .line 443
+    :cond_26c
+    :goto_26c
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_23c
+
+    .line 452
+    :cond_26f
+    if-eqz v10, :cond_281
+
+    .line 453
+    const/4 v1, 0x0
+
+    :goto_272
+    if-ge v1, v2, :cond_27d
+
+    .line 454
+    iget-object v7, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->prevLayoutLeft:[I
+
+    aget v10, v0, v1
+
+    aput v10, v7, v1
+
+    .line 453
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_272
+
+    .line 456
+    :cond_27d
+    const/4 v1, 0x1
+
+    iput-boolean v1, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->hasPrevLayoutLeft:Z
+
+    goto :goto_282
+
+    .line 452
+    :cond_281
+    const/4 v1, 0x1
+
+    .line 459
+    :goto_282
+    if-eqz p6, :cond_288
+
+    .line 460
+    invoke-static {v8, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->clearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
+
+    .line 461
+    return-void
+
+    .line 464
+    :cond_288
+    if-nez v5, :cond_292
+
+    if-eqz p1, :cond_292
+
+    if-nez p2, :cond_290
+
+    if-eqz v6, :cond_292
+
+    :cond_290
+    move v6, v1
+
+    goto :goto_293
+
+    :cond_292
+    const/4 v6, 0x0
+
+    .line 465
+    :goto_293
+    if-eqz v6, :cond_297
+
+    .line 466
+    iput-wide v11, v4, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastRolloverMs:J
+
+    .line 469
+    :cond_297
+    if-eqz v13, :cond_2a5
+
+    if-nez v6, :cond_2a3
+
+    invoke-static {v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
 
     move-result v5
 
-    aput v5, v2, v1
+    if-nez v5, :cond_2a3
 
-    .line 365
-    :cond_224
-    add-int/lit8 v1, v1, 0x1
+    if-eqz v9, :cond_2a5
 
-    goto :goto_213
+    :cond_2a3
+    move v6, v1
 
-    .line 371
-    :cond_227
-    if-eqz p6, :cond_247
+    goto :goto_2a6
 
-    .line 372
-    move/from16 v0, v23
+    :cond_2a5
+    const/4 v6, 0x0
 
-    :goto_22b
-    const/4 v2, 0x5
+    .line 470
+    :goto_2a6
+    if-eqz v6, :cond_2d1
 
-    if-ge v0, v2, :cond_243
+    .line 471
+    new-array v5, v2, [F
 
-    .line 373
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 374
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 375
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->endTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 372
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_22b
-
-    .line 377
-    :cond_243
-    invoke-static {v8, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyTxArray([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;[F)V
-
-    .line 378
-    return-void
-
-    .line 381
-    :cond_247
-    if-eqz v4, :cond_2ea
-
-    .line 382
-    const/4 v2, 0x5
-
-    new-array v0, v2, [I
-
-    .line 383
+    .line 472
     nop
 
-    .line 384
-    move/from16 v1, v23
+    .line 473
+    const/4 v9, 0x0
 
-    move v4, v1
+    const/16 v21, 0x0
 
-    :goto_250
-    if-ge v1, v2, :cond_267
+    :goto_2ae
+    if-ge v9, v2, :cond_2c5
 
-    .line 385
-    aget-object v2, v8, v1
+    .line 474
+    aget v6, v3, v9
 
-    move/from16 v5, v27
+    aget v7, v0, v9
 
-    invoke-static {v2, v5}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
+    int-to-float v7, v7
 
-    move-result v2
+    sub-float/2addr v6, v7
 
-    aput v2, v0, v1
+    .line 475
+    aput v6, v5, v9
 
-    .line 386
-    aget v2, v0, v1
+    .line 476
+    invoke-static {v6}, Ljava/lang/Math;->abs(F)F
 
-    if-lez v2, :cond_261
+    move-result v6
 
-    const/4 v4, 0x1
+    cmpl-float v6, v6, p0
 
-    .line 384
-    :cond_261
-    add-int/lit8 v1, v1, 0x1
+    if-lez v6, :cond_2c2
 
-    const/4 v2, 0x5
+    .line 477
+    move/from16 v21, v1
 
-    const/16 v27, 0x1
-
-    goto :goto_250
-
-    .line 388
-    :cond_267
-    if-eqz v4, :cond_2c2
-
-    .line 389
-    iget-boolean v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->hasLaidLeft:Z
-
-    if-eqz v1, :cond_2b1
-
-    if-nez v10, :cond_275
-
-    invoke-static {v9}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2b1
-
-    .line 390
-    :cond_275
-    nop
-
-    .line 391
-    move/from16 v1, v23
-
-    move v5, v1
-
-    :goto_279
-    const/4 v2, 0x5
-
-    if-ge v1, v2, :cond_29e
-
-    .line 392
-    iget-object v2, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->laidLeft:[I
-
-    aget v2, v2, v1
-
-    aget v4, v0, v1
-
-    sub-int/2addr v2, v4
-
-    .line 393
-    if-eqz v2, :cond_295
-
-    .line 394
-    iget-object v4, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
-
-    aget v5, v4, v1
-
-    int-to-float v2, v2
-
-    add-float/2addr v5, v2
-
-    aput v5, v4, v1
-
-    .line 395
-    iget-object v4, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
-
-    aget v5, v4, v1
-
-    add-float/2addr v5, v2
-
-    aput v5, v4, v1
-
-    .line 396
-    const/4 v5, 0x1
-
-    .line 398
-    :cond_295
-    iget-object v2, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->laidLeft:[I
-
-    aget v4, v0, v1
-
-    aput v4, v2, v1
-
-    .line 391
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_279
-
-    .line 400
-    :cond_29e
-    if-nez v5, :cond_2a8
-
-    invoke-static {v9}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2a7
-
-    goto :goto_2a8
-
-    .line 405
-    :cond_2a7
-    goto :goto_2c2
-
-    .line 401
-    :cond_2a8
-    :goto_2a8
-    iget-object v0, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
-
-    invoke-static {v8, v0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyTxArray([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;[F)V
-
-    .line 402
-    invoke-static {v8, v9, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->startOrRetargetAnimator([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[F)V
-
-    .line 403
-    return-void
-
-    .line 406
-    :cond_2b1
-    move/from16 v1, v23
-
-    :goto_2b3
-    const/4 v2, 0x5
-
-    if-ge v1, v2, :cond_2bf
-
-    .line 407
-    iget-object v2, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->laidLeft:[I
-
-    aget v4, v0, v1
-
-    aput v4, v2, v1
-
-    .line 406
-    add-int/lit8 v1, v1, 0x1
-
-    goto :goto_2b3
-
-    .line 409
-    :cond_2bf
-    const/4 v5, 0x1
-
-    iput-boolean v5, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->hasLaidLeft:Z
-
-    .line 412
+    .line 473
     :cond_2c2
-    :goto_2c2
-    invoke-static {v9}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
+    add-int/lit8 v9, v9, 0x1
+
+    goto :goto_2ae
+
+    .line 480
+    :cond_2c5
+    if-nez v21, :cond_2cd
+
+    invoke-static {v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
 
     move-result v0
 
-    if-eqz v0, :cond_2cc
+    if-eqz v0, :cond_2d1
 
-    .line 413
-    invoke-static {v8, v9, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->startOrRetargetAnimator([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[F)V
+    .line 481
+    :cond_2cd
+    invoke-static {v8, v4, v5}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->startOrRetargetToZeroAnimator([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[F)V
 
-    .line 414
+    .line 482
     return-void
 
-    .line 416
-    :cond_2cc
-    move/from16 v0, v23
+    .line 486
+    :cond_2d1
+    invoke-static {v8, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->clearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
 
-    :goto_2ce
-    const/4 v2, 0x5
-
-    if-ge v0, v2, :cond_2e6
-
-    .line 417
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 418
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 419
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->endTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 416
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_2ce
-
-    .line 421
-    :cond_2e6
-    invoke-static {v8, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyTxArray([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;[F)V
-
-    .line 422
+    .line 487
     return-void
 
-    .line 425
+    .line 314
+    :cond_2d5
+    move-object v1, v15
+
+    .line 315
+    :goto_2d6
+    if-eqz v14, :cond_2f7
+
+    .line 316
+    iget v2, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
+
+    if-lez v2, :cond_2df
+
+    if-nez p5, :cond_2df
+
+    .line 317
+    return-void
+
+    .line 319
+    :cond_2df
+    iget-object v2, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    if-eqz v2, :cond_2ea
+
+    .line 320
+    iget-object v2, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    invoke-virtual {v2}, Landroid/animation/ValueAnimator;->cancel()V
+
+    .line 321
+    iput-object v1, v14, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    .line 323
     :cond_2ea
-    move/from16 v5, v27
+    invoke-static {v8, v14}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->clearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
 
-    if-eqz p1, :cond_2f3
+    .line 324
+    sget-object v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->ZERO_DX:[I
 
-    if-nez p2, :cond_2f2
+    invoke-static {v8, v14, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyOffsetsImmediate([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[I)V
 
-    if-eqz v0, :cond_2f3
-
-    :cond_2f2
-    goto :goto_2f5
-
-    :cond_2f3
-    move/from16 v5, v23
-
-    .line 426
-    :goto_2f5
-    if-eqz v5, :cond_2fd
-
-    .line 427
-    iput-wide v12, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->lastRolloverMs:J
-
-    .line 428
-    invoke-static {v8, v9, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->startOrRetargetAnimator([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[F)V
-
-    .line 429
-    return-void
-
-    .line 431
-    :cond_2fd
-    invoke-static {v9}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_324
-
-    if-eqz v10, :cond_306
-
-    goto :goto_324
-
-    .line 436
-    :cond_306
-    move/from16 v0, v23
-
-    :goto_308
-    const/4 v2, 0x5
-
-    if-ge v0, v2, :cond_320
-
-    .line 437
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 438
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 439
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->endTx:[F
-
-    aget v2, v3, v0
-
-    aput v2, v1, v0
-
-    .line 436
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_308
-
-    .line 441
-    :cond_320
-    invoke-static {v8, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyTxArray([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;[F)V
-
-    .line 442
-    return-void
-
-    .line 432
-    :cond_324
-    :goto_324
-    invoke-static {v8, v9, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->startOrRetargetAnimator([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[F)V
-
-    .line 433
-    return-void
-
-    .line 262
-    :cond_328
-    :goto_328
-    if-eqz v9, :cond_347
-
-    .line 263
-    iget v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
-
-    if-lez v1, :cond_331
-
-    if-nez p5, :cond_331
-
-    .line 264
-    return-void
-
-    .line 266
-    :cond_331
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    if-eqz v1, :cond_33c
-
-    .line 267
-    iget-object v1, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
-
-    .line 268
-    iput-object v11, v9, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    .line 270
-    :cond_33c
-    const/4 v2, 0x5
-
-    new-array v1, v2, [F
-
-    invoke-static {v8, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyTxArray([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;[F)V
-
-    .line 271
+    .line 325
     sget-object v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
     invoke-virtual {v1, v0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 273
-    :cond_347
+    .line 327
+    :cond_2f7
     return-void
 .end method
 
-.method private static applyTxArray([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;[F)V
-    .registers 5
+.method private static applyOffsetsImmediate([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[I)V
+    .registers 8
 
-    .line 652
+    .line 491
     const/4 v0, 0x0
 
     :goto_1
     const/4 v1, 0x5
 
-    if-ge v0, v1, :cond_12
+    if-ge v0, v1, :cond_34
 
-    .line 653
+    .line 492
+    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->targetDx:[I
+
+    aget v2, p2, v0
+
+    aput v2, v1, v0
+
+    .line 493
     aget-object v1, p0, v0
 
-    if-eqz v1, :cond_f
+    .line 494
+    if-nez v1, :cond_f
 
-    .line 654
-    aget-object v1, p0, v0
+    goto :goto_31
 
-    aget v2, p1, v0
-
-    invoke-virtual {v1, v2}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->setTranslationX(F)V
-
-    .line 652
+    .line 495
     :cond_f
+    invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
+
+    move-result-object v2
+
+    .line 496
+    if-nez v2, :cond_16
+
+    goto :goto_31
+
+    .line 497
+    :cond_16
+    invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getWidth()I
+
+    move-result v3
+
+    if-lez v3, :cond_31
+
+    .line 498
+    aget v3, p2, v0
+
+    iget-object v4, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->appliedDx:[I
+
+    aget v4, v4, v0
+
+    sub-int/2addr v3, v4
+
+    .line 499
+    if-eqz v3, :cond_31
+
+    .line 500
+    invoke-virtual {v2, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->offsetLeftAndRight(I)V
+
+    .line 501
+    iget-object v2, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->appliedDx:[I
+
+    aget v3, p2, v0
+
+    aput v3, v2, v0
+
+    .line 502
+    invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->invalidate()V
+
+    .line 491
+    :cond_31
+    :goto_31
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_1
 
-    .line 657
-    :cond_12
+    .line 506
+    :cond_34
     return-void
 .end method
 
 .method private static bumpFreeze(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;IZ)V
     .registers 10
 
-    .line 207
+    .line 255
     if-nez p0, :cond_3
 
     return-void
 
-    .line 208
+    .line 256
     :cond_3
     sget-object v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
@@ -1290,10 +1302,10 @@
 
     check-cast v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
-    .line 209
-    if-lez p1, :cond_38
+    .line 257
+    if-lez p1, :cond_3f
 
-    .line 210
+    .line 258
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
 
     move-result-object v2
@@ -1306,61 +1318,68 @@
 
     if-nez v1, :cond_1a
 
-    .line 211
+    .line 259
     return-void
 
-    .line 213
+    .line 261
     :cond_1a
     const/4 v2, 0x0
 
     if-nez v1, :cond_27
 
-    .line 214
+    .line 262
     new-instance v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
     invoke-direct {v1, v2}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;-><init>(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper-IA;)V
 
-    .line 215
+    .line 263
     sget-object v3, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
     invoke-virtual {v3, p0, v1}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 217
+    .line 265
     :cond_27
-    iget-object v0, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+    iget-object v3, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    if-eqz v0, :cond_32
+    if-eqz v3, :cond_32
 
-    .line 218
-    iget-object v0, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+    .line 266
+    iget-object v3, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
+    invoke-virtual {v3}, Landroid/animation/ValueAnimator;->cancel()V
 
-    .line 219
+    .line 267
     iput-object v2, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    .line 221
+    .line 269
     :cond_32
+    invoke-static {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getContainers(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v0
+
+    invoke-static {v0, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->clearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
+
+    .line 270
     iget v0, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
 
     add-int/2addr v0, p1
 
     iput v0, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
 
-    goto :goto_73
+    goto :goto_7a
 
-    .line 222
-    :cond_38
-    if-gez p1, :cond_73
+    .line 271
+    :cond_3f
+    if-gez p1, :cond_7a
 
-    .line 223
-    if-eqz v1, :cond_4a
+    .line 272
+    if-eqz v1, :cond_51
 
     iget v2, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
 
-    if-lez v2, :cond_4a
+    if-lez v2, :cond_51
 
-    .line 224
+    .line 273
     iget v2, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
 
     add-int/2addr v2, p1
@@ -1373,18 +1392,18 @@
 
     iput v2, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
 
-    .line 226
-    :cond_4a
-    if-eqz p2, :cond_73
+    .line 275
+    :cond_51
+    if-eqz p2, :cond_7a
 
-    if-eqz v1, :cond_52
+    if-eqz v1, :cond_59
 
     iget v2, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
 
-    if-nez v2, :cond_73
+    if-nez v2, :cond_7a
 
-    .line 227
-    :cond_52
+    .line 276
+    :cond_59
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
 
     move-result-object v2
@@ -1393,9 +1412,9 @@
 
     move-result v2
 
-    if-eqz v2, :cond_67
+    if-eqz v2, :cond_6e
 
-    .line 228
+    .line 277
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -1412,13 +1431,13 @@
 
     invoke-static/range {v0 .. v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    goto :goto_73
+    goto :goto_7a
 
-    .line 229
-    :cond_67
-    if-eqz v1, :cond_73
+    .line 278
+    :cond_6e
+    if-eqz v1, :cond_7a
 
-    .line 230
+    .line 279
     const/4 v5, 0x1
 
     const/4 v6, 0x0
@@ -1435,333 +1454,440 @@
 
     invoke-static/range {v0 .. v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    .line 234
-    :cond_73
-    :goto_73
+    .line 283
+    :cond_7a
+    :goto_7a
     return-void
 .end method
 
-.method private static computeExactShift(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ZLjava/lang/String;F)F
-    .registers 23
+.method private static clearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
+    .registers 7
 
-    .line 460
+    .line 509
+    const/4 v0, 0x0
+
+    :goto_1
+    const/4 v1, 0x5
+
+    if-ge v0, v1, :cond_28
+
+    .line 510
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_f
+
+    .line 511
+    iget-object v2, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
+
+    aput v1, v2, v0
+
+    .line 512
+    iget-object v2, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
+
+    aput v1, v2, v0
+
+    .line 514
+    :cond_f
+    aget-object v2, p0, v0
+
+    .line 515
+    if-eqz v2, :cond_25
+
+    invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getTranslationX()F
+
+    move-result v3
+
+    invoke-static {v3}, Ljava/lang/Math;->abs(F)F
+
+    move-result v3
+
+    const v4, 0x3a83126f    # 0.001f
+
+    cmpl-float v3, v3, v4
+
+    if-lez v3, :cond_25
+
+    .line 516
+    invoke-virtual {v2, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->setTranslationX(F)V
+
+    .line 509
+    :cond_25
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_1
+
+    .line 519
+    :cond_28
+    return-void
+.end method
+
+.method private static computeExactShift(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;ZLjava/lang/String;F)F
+    .registers 26
+
+    .line 538
     move-object/from16 v0, p1
 
     move-object/from16 v1, p2
 
-    move/from16 v2, p4
+    move-object/from16 v2, p3
 
-    const/4 v3, 0x0
+    move-object/from16 v3, p4
 
-    :try_start_7
+    move/from16 v4, p5
+
+    :try_start_a
     invoke-static {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getVisibleTextView(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Landroid/widget/TextView;
-
-    move-result-object v4
-
-    .line 461
-    invoke-static {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getVisibleTextView(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Landroid/widget/TextView;
-
-    move-result-object v5
-
-    .line 462
-    invoke-static/range {p3 .. p3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getVisibleTextView(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Landroid/widget/TextView;
 
     move-result-object v6
 
-    .line 463
-    if-eqz v6, :cond_cf
-
-    if-nez v5, :cond_19
-
-    goto/16 :goto_cf
-
-    .line 464
-    :cond_19
-    invoke-virtual {v6}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+    .line 539
+    invoke-static {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getVisibleTextView(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Landroid/widget/TextView;
 
     move-result-object v7
 
-    .line 465
-    invoke-virtual {v5}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+    .line 540
+    invoke-static {v2}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getVisibleTextView(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Landroid/widget/TextView;
 
     move-result-object v8
 
-    .line 466
-    if-eqz v4, :cond_28
+    .line 541
+    if-eqz v8, :cond_f0
 
-    invoke-virtual {v4}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
+    if-nez v7, :cond_1e
+
+    const/16 p0, 0x0
+
+    goto/16 :goto_f2
+
+    .line 542
+    :cond_1e
+    invoke-virtual {v8}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v9
 
-    goto :goto_29
+    .line 543
+    invoke-virtual {v7}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
-    :cond_28
-    move-object v9, v7
+    move-result-object v10
 
-    .line 467
-    :goto_29
-    if-eqz v7, :cond_ce
+    .line 544
+    if-eqz v6, :cond_2d
 
-    if-eqz v8, :cond_ce
-
-    if-nez v9, :cond_31
-
-    goto/16 :goto_ce
-
-    .line 468
-    :cond_31
-    invoke-virtual {v7}, Landroid/graphics/Paint;->getTextSize()F
-
-    move-result v10
-
-    .line 469
-    const/high16 v11, 0x3f800000    # 1.0f
-
-    cmpg-float v11, v10, v11
-
-    if-gtz v11, :cond_3d
-
-    move/from16 v10, p6
-
-    .line 471
-    :cond_3d
-    invoke-static {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
+    invoke-virtual {v6}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v11
 
-    .line 472
-    const/4 v12, 0x1
+    goto :goto_2e
 
-    const/4 v13, 0x0
+    :cond_2d
+    move-object v11, v9
 
-    if-eqz v11, :cond_5b
+    .line 545
+    :goto_2e
+    if-eqz v9, :cond_ed
 
-    invoke-virtual {v11}, Ljava/lang/String;->length()I
+    if-eqz v10, :cond_ed
 
-    move-result v14
+    if-nez v11, :cond_38
 
-    if-ne v14, v12, :cond_5b
+    const/16 p0, 0x0
 
-    .line 473
-    invoke-virtual {v11, v13}, Ljava/lang/String;->charAt(I)C
+    goto/16 :goto_ef
 
-    move-result v14
+    .line 546
+    :cond_38
+    invoke-virtual {v9}, Landroid/graphics/Paint;->getTextSize()F
+
+    move-result v12
+
+    .line 547
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    cmpg-float v13, v12, v13
+
+    if-gtz v13, :cond_44
+
+    move/from16 v12, p7
+
+    .line 549
+    :cond_44
+    invoke-static {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
+
+    move-result-object v13
+    :try_end_48
+    .catchall {:try_start_a .. :try_end_48} :catchall_f3
+
+    .line 550
+    const/4 v14, 0x0
+
+    const/4 v15, 0x1
+
+    if-eqz v13, :cond_6a
+
+    const/16 p0, 0x0
+
+    :try_start_4e
+    invoke-virtual {v13}, Ljava/lang/String;->length()I
+
+    move-result v5
+
+    if-ne v5, v15, :cond_67
+
+    .line 551
+    invoke-virtual {v13, v14}, Ljava/lang/String;->charAt(I)C
+
+    move-result v5
+
+    move/from16 p7, v15
 
     const/16 v15, 0x30
 
-    if-lt v14, v15, :cond_5b
+    if-lt v5, v15, :cond_6e
 
-    invoke-virtual {v11, v13}, Ljava/lang/String;->charAt(I)C
+    invoke-virtual {v13, v14}, Ljava/lang/String;->charAt(I)C
 
-    move-result v14
+    move-result v5
 
     const/16 v15, 0x39
 
-    if-le v14, v15, :cond_5d
+    if-le v5, v15, :cond_70
 
-    .line 474
-    :cond_5b
-    const-string v11, "5"
+    goto :goto_6e
 
-    .line 477
-    :cond_5d
-    move-object/from16 v14, p5
+    .line 550
+    :cond_67
+    move/from16 p7, v15
 
-    invoke-static {v14, v9, v8, v7, v11}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getGlyphMetrics(Ljava/lang/String;Landroid/graphics/Paint;Landroid/graphics/Paint;Landroid/graphics/Paint;Ljava/lang/String;)[F
+    goto :goto_6e
 
-    move-result-object v7
+    :cond_6a
+    move/from16 p7, v15
 
-    .line 478
-    aget v8, v7, v13
+    const/16 p0, 0x0
 
-    .line 479
-    aget v9, v7, v12
+    .line 552
+    :cond_6e
+    :goto_6e
+    const-string v13, "5"
 
-    .line 480
+    .line 555
+    :cond_70
+    move-object/from16 v5, p6
+
+    invoke-static {v5, v11, v10, v9, v13}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getGlyphMetrics(Ljava/lang/String;Landroid/graphics/Paint;Landroid/graphics/Paint;Landroid/graphics/Paint;Ljava/lang/String;)[F
+
+    move-result-object v5
+
+    .line 556
+    aget v9, v5, v14
+
+    .line 557
+    aget v10, v5, p7
+
+    .line 558
     const/4 v11, 0x2
 
-    aget v11, v7, v11
+    aget v13, v5, v11
 
-    .line 481
-    const/4 v12, 0x3
+    .line 559
+    const/4 v14, 0x3
 
-    aget v12, v7, v12
+    aget v15, v5, v14
 
-    .line 482
-    const/4 v13, 0x4
+    .line 560
+    const/16 v16, 0x4
 
-    aget v13, v7, v13
+    aget v16, v5, v16
 
-    .line 483
-    const/4 v14, 0x5
+    .line 561
+    const/16 v17, 0x5
 
-    aget v7, v7, v14
+    aget v5, v5, v17
 
-    .line 485
-    invoke-static {v0, v2}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
+    .line 563
+    move/from16 v14, p7
+
+    invoke-static {v0, v14, v3, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
 
     move-result v14
 
-    .line 486
-    invoke-static {v1, v2}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
+    .line 564
+    invoke-static {v1, v11, v3, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
 
-    move-result v15
+    move-result v11
 
-    .line 487
-    invoke-static/range {p3 .. p4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
+    .line 565
+    move/from16 p7, v5
 
-    move-result v2
+    const/4 v5, 0x3
 
-    .line 490
-    if-eqz v4, :cond_b8
+    invoke-static {v2, v5, v3, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
 
-    if-le v2, v15, :cond_b8
+    move-result v3
 
-    if-le v15, v14, :cond_b8
+    .line 568
+    if-eqz v6, :cond_d2
 
-    .line 491
-    invoke-static {v0, v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getGlyphOriginX(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Landroid/widget/TextView;)F
+    if-le v3, v11, :cond_d2
+
+    if-le v11, v14, :cond_d2
+
+    .line 569
+    invoke-static {v0, v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getGlyphOriginX(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Landroid/widget/TextView;)F
 
     move-result v0
 
-    .line 492
-    invoke-static {v1, v5}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getGlyphOriginX(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Landroid/widget/TextView;)F
+    .line 570
+    invoke-static {v1, v7}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getGlyphOriginX(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Landroid/widget/TextView;)F
 
     move-result v1
 
-    .line 493
-    move-object/from16 v4, p3
+    .line 571
+    invoke-static {v2, v8}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getGlyphOriginX(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Landroid/widget/TextView;)F
 
-    invoke-static {v4, v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getGlyphOriginX(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Landroid/widget/TextView;)F
+    move-result v2
+
+    .line 572
+    invoke-static {v0}, Ljava/lang/Float;->isNaN(F)Z
 
     move-result v4
 
-    .line 494
-    invoke-static {v0}, Ljava/lang/Float;->isNaN(F)Z
-
-    move-result v5
-
-    if-nez v5, :cond_b2
+    if-nez v4, :cond_cb
 
     invoke-static {v1}, Ljava/lang/Float;->isNaN(F)Z
 
-    move-result v5
+    move-result v4
 
-    if-nez v5, :cond_b2
+    if-nez v4, :cond_cb
 
-    invoke-static {v4}, Ljava/lang/Float;->isNaN(F)Z
+    invoke-static {v2}, Ljava/lang/Float;->isNaN(F)Z
 
-    move-result v5
-    :try_end_a3
-    .catchall {:try_start_7 .. :try_end_a3} :catchall_d0
+    move-result v4
+    :try_end_bb
+    .catchall {:try_start_4e .. :try_end_bb} :catchall_eb
 
-    if-nez v5, :cond_b2
+    if-nez v4, :cond_cb
 
-    .line 495
-    int-to-float v5, v14
+    .line 573
+    int-to-float v4, v14
 
-    add-float/2addr v5, v0
+    add-float/2addr v4, v0
 
-    add-float/2addr v5, v8
+    add-float/2addr v4, v9
 
-    .line 496
-    int-to-float v0, v15
+    .line 574
+    int-to-float v0, v11
 
     add-float/2addr v0, v1
 
-    add-float/2addr v11, v0
+    add-float/2addr v13, v0
 
-    .line 497
-    add-float/2addr v0, v12
+    .line 575
+    add-float/2addr v0, v15
 
-    .line 498
-    int-to-float v1, v2
+    .line 576
+    int-to-float v1, v3
 
-    add-float/2addr v1, v4
+    add-float/2addr v1, v2
 
-    add-float/2addr v1, v7
+    add-float v1, v1, p7
 
-    .line 499
-    sub-float/2addr v11, v5
+    .line 577
+    sub-float/2addr v13, v4
 
-    .line 500
+    .line 578
     sub-float/2addr v1, v0
 
-    .line 501
-    goto :goto_b7
+    .line 579
+    goto :goto_d1
 
-    .line 502
-    :cond_b2
-    sub-float/2addr v9, v8
+    .line 580
+    :cond_cb
+    sub-float/2addr v10, v9
 
-    add-float/2addr v11, v9
+    add-float/2addr v13, v10
 
-    .line 503
-    sub-float/2addr v13, v12
+    .line 581
+    sub-float v16, v16, v15
 
-    add-float v1, v13, v7
+    add-float v1, v16, p7
 
-    .line 505
-    :goto_b7
-    goto :goto_bd
+    .line 583
+    :goto_d1
+    goto :goto_d8
 
-    .line 506
-    :cond_b8
-    sub-float/2addr v9, v8
+    .line 584
+    :cond_d2
+    sub-float/2addr v10, v9
 
-    add-float/2addr v11, v9
+    add-float/2addr v13, v10
 
-    .line 507
-    sub-float/2addr v13, v12
+    .line 585
+    sub-float v16, v16, v15
 
-    add-float v1, v13, v7
+    add-float v1, v16, p7
 
-    .line 510
-    :goto_bd
-    sub-float/2addr v1, v11
+    .line 588
+    :goto_d8
+    sub-float/2addr v1, v13
 
-    .line 511
-    cmpg-float v0, v1, v3
+    .line 589
+    cmpg-float v0, v1, p0
 
-    if-gez v0, :cond_c3
+    if-gez v0, :cond_e0
 
-    goto :goto_c4
+    move/from16 v5, p0
 
-    :cond_c3
-    move v3, v1
+    goto :goto_e1
 
-    .line 512
-    :goto_c4
+    :cond_e0
+    move v5, v1
+
+    .line 590
+    :goto_e1
     const v0, 0x3f0ccccd    # 0.55f
 
-    mul-float/2addr v10, v0
+    mul-float/2addr v12, v0
 
-    .line 513
-    cmpl-float v0, v3, v10
+    .line 591
+    cmpl-float v0, v5, v12
 
-    if-lez v0, :cond_cd
+    if-lez v0, :cond_ea
 
-    move v3, v10
+    move v5, v12
 
-    .line 514
-    :cond_cd
-    return v3
+    .line 592
+    :cond_ea
+    return v5
 
-    .line 467
-    :cond_ce
-    :goto_ce
-    return v3
-
-    .line 463
-    :cond_cf
-    :goto_cf
-    return v3
-
-    .line 515
-    :catchall_d0
+    .line 593
+    :catchall_eb
     move-exception v0
 
-    .line 516
+    goto :goto_f6
+
+    .line 545
+    :cond_ed
+    const/16 p0, 0x0
+
+    :goto_ef
+    return p0
+
+    .line 541
+    :cond_f0
+    const/16 p0, 0x0
+
+    :goto_f2
+    return p0
+
+    .line 593
+    :catchall_f3
+    move-exception v0
+
+    const/16 p0, 0x0
+
+    .line 594
+    :goto_f6
     invoke-static {v0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
@@ -1788,32 +1914,158 @@
 
     invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 517
-    return v3
+    .line 595
+    return p0
+.end method
+
+.method private static findContainerIndex(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
+    .registers 3
+
+    .line 64
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeHourFirstContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v0
+
+    if-ne p1, v0, :cond_8
+
+    const/4 p0, 0x0
+
+    return p0
+
+    .line 65
+    :cond_8
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeHourSecondContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v0
+
+    if-ne p1, v0, :cond_10
+
+    const/4 p0, 0x1
+
+    return p0
+
+    .line 66
+    :cond_10
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeSymbolContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v0
+
+    if-ne p1, v0, :cond_18
+
+    const/4 p0, 0x2
+
+    return p0
+
+    .line 67
+    :cond_18
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeMinutesFirstContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v0
+
+    if-ne p1, v0, :cond_20
+
+    const/4 p0, 0x3
+
+    return p0
+
+    .line 68
+    :cond_20
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeMinutesSecondContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object p0
+
+    if-ne p1, p0, :cond_28
+
+    const/4 p0, 0x4
+
+    return p0
+
+    .line 69
+    :cond_28
+    const/4 p0, -0x1
+
+    return p0
+.end method
+
+.method private static getContainers(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+    .registers 4
+
+    .line 286
+    const/4 v0, 0x5
+
+    new-array v0, v0, [Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    .line 287
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeHourFirstContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    aput-object v1, v0, v2
+
+    .line 288
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeHourSecondContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    aput-object v1, v0, v2
+
+    .line 289
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeSymbolContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v1
+
+    const/4 v2, 0x2
+
+    aput-object v1, v0, v2
+
+    .line 290
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeMinutesFirstContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object v1
+
+    const/4 v2, 0x3
+
+    aput-object v1, v0, v2
+
+    .line 291
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeMinutesSecondContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    move-result-object p0
+
+    const/4 v1, 0x4
+
+    aput-object p0, v0, v1
+
+    .line 286
+    return-object v0
 .end method
 
 .method private static getDigitText(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Ljava/lang/String;
     .registers 3
 
-    .line 683
+    .line 756
     invoke-static {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getVisibleTextView(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Landroid/widget/TextView;
 
     move-result-object p0
 
-    .line 684
+    .line 757
     const/4 v0, 0x0
 
     if-nez p0, :cond_8
 
     return-object v0
 
-    .line 685
+    .line 758
     :cond_8
     invoke-virtual {p0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
 
     move-result-object p0
 
-    .line 686
+    .line 759
     if-eqz p0, :cond_1e
 
     invoke-interface {p0}, Ljava/lang/CharSequence;->length()I
@@ -1824,7 +2076,7 @@
 
     goto :goto_1e
 
-    .line 687
+    .line 760
     :cond_15
     invoke-interface {p0}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
 
@@ -1836,7 +2088,7 @@
 
     return-object p0
 
-    .line 686
+    .line 759
     :cond_1e
     :goto_1e
     return-object v0
@@ -1845,12 +2097,12 @@
 .method private static getDigitTextSize(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)F
     .registers 1
 
-    .line 691
+    .line 764
     invoke-static {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getVisibleTextView(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Landroid/widget/TextView;
 
     move-result-object p0
 
-    .line 692
+    .line 765
     if-eqz p0, :cond_b
 
     invoke-virtual {p0}, Landroid/widget/TextView;->getTextSize()F
@@ -1869,31 +2121,31 @@
 .method private static getDigitWidth(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
     .registers 2
 
-    .line 696
+    .line 769
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return v0
 
-    .line 697
+    .line 770
     :cond_4
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
 
     move-result-object p0
 
-    .line 698
+    .line 771
     if-nez p0, :cond_b
 
     return v0
 
-    .line 699
+    .line 772
     :cond_b
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getWidth()I
 
     move-result v0
 
-    .line 700
+    .line 773
     if-lez v0, :cond_12
 
     goto :goto_16
@@ -1910,17 +2162,17 @@
 .method private static getGlyphMetrics(Ljava/lang/String;Landroid/graphics/Paint;Landroid/graphics/Paint;Landroid/graphics/Paint;Ljava/lang/String;)[F
     .registers 16
 
-    .line 523
+    .line 601
     invoke-virtual {p3}, Landroid/graphics/Paint;->getTypeface()Landroid/graphics/Typeface;
 
     move-result-object v0
 
-    .line 524
+    .line 602
     invoke-virtual {p2}, Landroid/graphics/Paint;->getTypeface()Landroid/graphics/Typeface;
 
     move-result-object v1
 
-    .line 525
+    .line 603
     invoke-static {v0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
     move-result v0
@@ -1929,7 +2181,7 @@
 
     move-result v1
 
-    .line 526
+    .line 604
     invoke-virtual {p3}, Landroid/graphics/Paint;->getTextSize()F
 
     move-result v2
@@ -1942,7 +2194,7 @@
 
     move-result v2
 
-    .line 527
+    .line 605
     invoke-virtual {p2}, Landroid/graphics/Paint;->getTextSize()F
 
     move-result v4
@@ -2007,7 +2259,7 @@
 
     move-result-object p0
 
-    .line 529
+    .line 607
     sget-object v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->GLYPH_METRICS_CACHE:Landroid/util/LruCache;
 
     invoke-virtual {v0, p0}, Landroid/util/LruCache;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2016,23 +2268,23 @@
 
     check-cast v0, [F
 
-    .line 530
+    .line 608
     if-eqz v0, :cond_66
 
     return-object v0
 
-    .line 532
+    .line 610
     :cond_66
     new-instance v7, Landroid/graphics/Path;
 
     invoke-direct {v7}, Landroid/graphics/Path;-><init>()V
 
-    .line 533
+    .line 611
     new-instance v0, Landroid/graphics/RectF;
 
     invoke-direct {v0}, Landroid/graphics/RectF;-><init>()V
 
-    .line 535
+    .line 613
     invoke-virtual {p4}, Ljava/lang/String;->length()I
 
     move-result v4
@@ -2049,17 +2301,17 @@
 
     invoke-virtual/range {v1 .. v7}, Landroid/graphics/Paint;->getTextPath(Ljava/lang/String;IIFFLandroid/graphics/Path;)V
 
-    .line 536
+    .line 614
     const/4 p1, 0x1
 
     invoke-virtual {v7, v0, p1}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
 
-    .line 537
+    .line 615
     invoke-virtual {v1, v2}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
 
     move-result p4
 
-    .line 538
+    .line 616
     invoke-virtual {v0}, Landroid/graphics/RectF;->isEmpty()Z
 
     move-result v1
@@ -2078,10 +2330,10 @@
     :goto_91
     move v8, v1
 
-    .line 540
+    .line 618
     invoke-virtual {v7}, Landroid/graphics/Path;->reset()V
 
-    .line 541
+    .line 619
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -2096,17 +2348,17 @@
 
     invoke-virtual/range {v1 .. v7}, Landroid/graphics/Paint;->getTextPath(Ljava/lang/String;IIFFLandroid/graphics/Path;)V
 
-    .line 542
+    .line 620
     invoke-virtual {v7, v0, p1}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
 
-    .line 543
+    .line 621
     const-string p2, ":"
 
     invoke-virtual {v1, p2}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
 
     move-result p2
 
-    .line 544
+    .line 622
     invoke-virtual {v0}, Landroid/graphics/RectF;->isEmpty()Z
 
     move-result v1
@@ -2125,7 +2377,7 @@
     :goto_b5
     move v9, v1
 
-    .line 545
+    .line 623
     invoke-virtual {v0}, Landroid/graphics/RectF;->isEmpty()Z
 
     move-result v1
@@ -2144,10 +2396,10 @@
     :goto_c3
     move v10, v1
 
-    .line 547
+    .line 625
     invoke-virtual {v7}, Landroid/graphics/Path;->reset()V
 
-    .line 548
+    .line 626
     const/4 v5, 0x0
 
     const/4 v6, 0x0
@@ -2162,10 +2414,10 @@
 
     invoke-virtual/range {v1 .. v7}, Landroid/graphics/Paint;->getTextPath(Ljava/lang/String;IIFFLandroid/graphics/Path;)V
 
-    .line 549
+    .line 627
     invoke-virtual {v7, v0, p1}, Landroid/graphics/Path;->computeBounds(Landroid/graphics/RectF;Z)V
 
-    .line 551
+    .line 629
     invoke-virtual {v0}, Landroid/graphics/RectF;->isEmpty()Z
 
     move-result p3
@@ -2174,7 +2426,7 @@
 
     if-eqz p3, :cond_e6
 
-    .line 552
+    .line 630
     const-string p3, "1"
 
     invoke-virtual {v1, p3}, Landroid/graphics/Paint;->measureText(Ljava/lang/String;)F
@@ -2187,7 +2439,7 @@
 
     goto :goto_136
 
-    .line 554
+    .line 632
     :cond_e6
     iget p3, v0, Landroid/graphics/RectF;->bottom:F
 
@@ -2195,7 +2447,7 @@
 
     sub-float/2addr p3, v1
 
-    .line 555
+    .line 633
     iget v1, v0, Landroid/graphics/RectF;->top:F
 
     const v3, 0x3f0ccccd    # 0.55f
@@ -2208,7 +2460,7 @@
 
     move-result v1
 
-    .line 556
+    .line 634
     iget v3, v0, Landroid/graphics/RectF;->top:F
 
     const v4, 0x3f47ae14    # 0.78f
@@ -2221,12 +2473,12 @@
 
     move-result p3
 
-    .line 557
+    .line 635
     if-gt p3, v1, :cond_105
 
     add-int/lit8 p3, v1, 0x2
 
-    .line 558
+    .line 636
     :cond_105
     new-instance v3, Landroid/graphics/Region;
 
@@ -2234,7 +2486,7 @@
 
     float-to-double v4, v4
 
-    .line 559
+    .line 637
     invoke-static {v4, v5}, Ljava/lang/Math;->floor(D)D
 
     move-result-wide v4
@@ -2247,7 +2499,7 @@
 
     float-to-double v5, v5
 
-    .line 560
+    .line 638
     invoke-static {v5, v6}, Ljava/lang/Math;->ceil(D)D
 
     move-result-wide v5
@@ -2258,20 +2510,20 @@
 
     invoke-direct {v3, v4, v1, v5, p3}, Landroid/graphics/Region;-><init>(IIII)V
 
-    .line 561
+    .line 639
     new-instance p3, Landroid/graphics/Region;
 
     invoke-direct {p3}, Landroid/graphics/Region;-><init>()V
 
-    .line 562
+    .line 640
     invoke-virtual {p3, v7, v3}, Landroid/graphics/Region;->setPath(Landroid/graphics/Path;Landroid/graphics/Region;)Z
 
-    .line 563
+    .line 641
     invoke-virtual {p3}, Landroid/graphics/Region;->getBounds()Landroid/graphics/Rect;
 
     move-result-object p3
 
-    .line 564
+    .line 642
     if-eqz p3, :cond_134
 
     invoke-virtual {p3}, Landroid/graphics/Rect;->isEmpty()Z
@@ -2289,7 +2541,7 @@
     :cond_134
     iget p3, v0, Landroid/graphics/RectF;->left:F
 
-    .line 567
+    .line 645
     :goto_136
     const/4 v0, 0x6
 
@@ -2315,19 +2567,19 @@
 
     aput p3, v0, p1
 
-    .line 568
+    .line 646
     sget-object p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->GLYPH_METRICS_CACHE:Landroid/util/LruCache;
 
     invoke-virtual {p1, p0, v0}, Landroid/util/LruCache;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 569
+    .line 647
     return-object v0
 .end method
 
 .method private static getGlyphOriginX(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Landroid/widget/TextView;)F
     .registers 6
 
-    .line 573
+    .line 651
     const/high16 v0, 0x7fc00000    # Float.NaN
 
     if-eqz p0, :cond_64
@@ -2336,24 +2588,24 @@
 
     goto :goto_64
 
-    .line 574
+    .line 652
     :cond_7
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
 
     move-result-object p0
 
-    .line 575
+    .line 653
     if-nez p0, :cond_e
 
     return v0
 
-    .line 576
+    .line 654
     :cond_e
     invoke-virtual {p1}, Landroid/widget/TextView;->getLayout()Landroid/text/Layout;
 
     move-result-object v1
 
-    .line 577
+    .line 655
     if-eqz v1, :cond_20
 
     invoke-virtual {v1}, Landroid/text/Layout;->getLineCount()I
@@ -2373,7 +2625,7 @@
     :cond_20
     const/4 v2, 0x0
 
-    .line 578
+    .line 656
     :goto_21
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getWidth()I
 
@@ -2387,7 +2639,7 @@
 
     if-lez v3, :cond_3a
 
-    .line 579
+    .line 657
     invoke-virtual {p1}, Landroid/widget/TextView;->getLeft()I
 
     move-result p0
@@ -2406,7 +2658,7 @@
 
     return p0
 
-    .line 581
+    .line 659
     :cond_3a
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getMeasuredWidth()I
 
@@ -2422,14 +2674,14 @@
 
     if-eqz v1, :cond_63
 
-    .line 582
+    .line 660
     invoke-virtual {v1}, Landroid/text/Layout;->getLineCount()I
 
     move-result v1
 
     if-lez v1, :cond_63
 
-    .line 583
+    .line 661
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getMeasuredWidth()I
 
     move-result p0
@@ -2446,7 +2698,7 @@
 
     mul-float/2addr p0, v0
 
-    .line 584
+    .line 662
     invoke-virtual {p1}, Landroid/widget/TextView;->getCompoundPaddingLeft()I
 
     move-result p1
@@ -2457,80 +2709,92 @@
 
     add-float/2addr p0, v2
 
-    .line 583
+    .line 661
     return p0
 
-    .line 586
+    .line 664
     :cond_63
     return v0
 
-    .line 573
+    .line 651
     :cond_64
     :goto_64
     return v0
 .end method
 
-.method private static getLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Z)I
-    .registers 3
+.method private static getRawLeftPos(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;ILcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;Z)I
+    .registers 5
 
-    .line 704
+    .line 777
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return v0
 
-    .line 705
+    .line 778
     :cond_4
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
 
     move-result-object p0
 
-    .line 706
+    .line 779
     if-nez p0, :cond_b
 
     return v0
 
-    .line 707
+    .line 780
     :cond_b
-    if-eqz p1, :cond_18
+    if-eqz p2, :cond_11
+
+    iget-object p2, p2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->appliedDx:[I
+
+    aget v0, p2, p1
+
+    .line 781
+    :cond_11
+    if-eqz p3, :cond_1f
 
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getWidth()I
 
     move-result p1
 
-    if-lez p1, :cond_18
+    if-lez p1, :cond_1f
 
-    .line 708
+    .line 782
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getLeft()I
 
     move-result p0
 
+    sub-int/2addr p0, v0
+
     return p0
 
-    .line 710
-    :cond_18
+    .line 784
+    :cond_1f
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object p1
 
-    .line 711
-    instance-of v0, p1, Landroid/widget/FrameLayout$LayoutParams;
+    .line 785
+    instance-of p2, p1, Landroid/widget/FrameLayout$LayoutParams;
 
-    if-eqz v0, :cond_25
+    if-eqz p2, :cond_2c
 
-    .line 712
+    .line 786
     check-cast p1, Landroid/widget/FrameLayout$LayoutParams;
 
     iget p0, p1, Landroid/widget/FrameLayout$LayoutParams;->leftMargin:I
 
     return p0
 
-    .line 714
-    :cond_25
+    .line 788
+    :cond_2c
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getLeft()I
 
     move-result p0
+
+    sub-int/2addr p0, v0
 
     return p0
 .end method
@@ -2538,43 +2802,43 @@
 .method private static getTopMargin(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
     .registers 3
 
-    .line 718
+    .line 792
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return v0
 
-    .line 719
+    .line 793
     :cond_4
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
 
     move-result-object p0
 
-    .line 720
+    .line 794
     if-nez p0, :cond_b
 
     return v0
 
-    .line 721
+    .line 795
     :cond_b
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
 
     move-result-object v0
 
-    .line 722
+    .line 796
     instance-of v1, v0, Landroid/widget/FrameLayout$LayoutParams;
 
     if-eqz v1, :cond_18
 
-    .line 723
+    .line 797
     check-cast v0, Landroid/widget/FrameLayout$LayoutParams;
 
     iget p0, v0, Landroid/widget/FrameLayout$LayoutParams;->topMargin:I
 
     return p0
 
-    .line 725
+    .line 799
     :cond_18
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getTop()I
 
@@ -2586,25 +2850,25 @@
 .method private static getVisibleTextView(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)Landroid/widget/TextView;
     .registers 2
 
-    .line 676
+    .line 749
     const/4 v0, 0x0
 
     if-nez p0, :cond_4
 
     return-object v0
 
-    .line 677
+    .line 750
     :cond_4
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
 
     move-result-object p0
 
-    .line 678
+    .line 751
     if-nez p0, :cond_b
 
     return-object v0
 
-    .line 679
+    .line 752
     :cond_b
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getVisibleTextView()Lcom/oplus/keyguard/clock/digital/widget/MyCustomizedTextView;
 
@@ -2616,7 +2880,7 @@
 .method private static isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
     .registers 2
 
-    .line 660
+    .line 733
     if-eqz p0, :cond_18
 
     iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
@@ -2625,7 +2889,7 @@
 
     iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    .line 661
+    .line 734
     invoke-virtual {v0}, Landroid/animation/ValueAnimator;->isStarted()Z
 
     move-result v0
@@ -2648,7 +2912,7 @@
     :cond_18
     const/4 p0, 0x0
 
-    .line 660
+    .line 733
     :goto_19
     return p0
 .end method
@@ -2656,7 +2920,7 @@
 .method private static isMiSansFamily(Ljava/lang/String;)Z
     .registers 2
 
-    .line 58
+    .line 60
     if-eqz p0, :cond_c
 
     const-string v0, "MiSans"
@@ -2681,16 +2945,16 @@
 .method private static isScreenInteractive(Landroid/view/View;)Z
     .registers 2
 
-    .line 666
+    .line 739
     :try_start_0
     invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
 
     move-result-object p0
 
-    .line 667
+    .line 740
     if-eqz p0, :cond_16
 
-    .line 668
+    .line 741
     const-string v0, "power"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -2699,7 +2963,7 @@
 
     check-cast p0, Landroid/os/PowerManager;
 
-    .line 669
+    .line 742
     if-eqz p0, :cond_16
 
     invoke-virtual {p0}, Landroid/os/PowerManager;->isInteractive()Z
@@ -2710,14 +2974,14 @@
 
     return p0
 
-    .line 671
+    .line 744
     :catchall_15
     move-exception p0
 
     :cond_16
     nop
 
-    .line 672
+    .line 745
     const/4 p0, 0x1
 
     return p0
@@ -2726,12 +2990,12 @@
 .method public static onAnimatedTimeChange(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
     .registers 9
 
-    .line 86
+    .line 134
     if-nez p0, :cond_3
 
     return-void
 
-    .line 87
+    .line 135
     :cond_3
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->isAttachedToWindow()Z
 
@@ -2745,7 +3009,7 @@
 
     if-eqz v0, :cond_1d
 
-    .line 88
+    .line 136
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getWidth()I
 
     move-result v0
@@ -2768,7 +3032,7 @@
     :goto_1e
     move v2, v0
 
-    .line 89
+    .line 137
     const/4 v6, 0x0
 
     const/4 v7, 0x0
@@ -2783,59 +3047,197 @@
 
     invoke-static/range {v1 .. v7}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    .line 90
+    .line 138
     return-void
 .end method
 
-.method public static onDetached(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
-    .registers 2
+.method public static onContainerLayout(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)V
+    .registers 6
 
-    .line 113
+    .line 80
     if-nez p0, :cond_3
 
     return-void
 
-    .line 114
+    .line 81
+    :cond_3
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getDigitalTimeView()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
+
+    move-result-object v0
+
+    .line 82
+    if-nez v0, :cond_a
+
+    return-void
+
+    .line 83
+    :cond_a
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getParent()Landroid/view/ViewParent;
+
+    move-result-object v1
+
+    .line 84
+    instance-of v2, v1, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;
+
+    if-nez v2, :cond_13
+
+    return-void
+
+    .line 85
+    :cond_13
+    check-cast v1, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;
+
+    .line 86
+    invoke-static {v1, p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->findContainerIndex(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)I
+
+    move-result p0
+
+    .line 87
+    if-gez p0, :cond_1c
+
+    return-void
+
+    .line 89
+    :cond_1c
+    sget-object v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v2, v1}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
+
+    .line 90
+    invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isMiSansFamily(Ljava/lang/String;)Z
+
+    move-result v3
+
+    const/4 v4, 0x0
+
+    if-nez v3, :cond_3a
+
+    .line 91
+    if-eqz v2, :cond_39
+
+    .line 92
+    iget-object v0, v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->appliedDx:[I
+
+    aput v4, v0, p0
+
+    .line 93
+    iget-object v0, v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->targetDx:[I
+
+    aput v4, v0, p0
+
+    .line 95
+    :cond_39
+    return-void
+
+    .line 97
+    :cond_3a
+    if-nez v2, :cond_47
+
+    .line 98
+    new-instance v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
+
+    const/4 v3, 0x0
+
+    invoke-direct {v2, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;-><init>(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper-IA;)V
+
+    .line 99
+    sget-object v3, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
+
+    invoke-virtual {v3, v1, v2}, Ljava/util/WeakHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 101
+    :cond_47
+    iget-object v1, v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->appliedDx:[I
+
+    aput v4, v1, p0
+
+    .line 102
+    iget-object v1, v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->targetDx:[I
+
+    aget v1, v1, p0
+
+    .line 103
+    if-eqz v1, :cond_58
+
+    .line 104
+    invoke-virtual {v0, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->offsetLeftAndRight(I)V
+
+    .line 105
+    iget-object v0, v2, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->appliedDx:[I
+
+    aput v1, v0, p0
+
+    .line 107
+    :cond_58
+    return-void
+.end method
+
+.method public static onDetached(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
+    .registers 3
+
+    .line 166
+    if-nez p0, :cond_3
+
+    return-void
+
+    .line 167
     :cond_3
     sget-object v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
-    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v0, p0}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
+
+    .line 168
+    if-eqz v0, :cond_20
+
+    .line 169
+    iget-object v1, v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    if-eqz v1, :cond_19
+
+    .line 170
+    iget-object v1, v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
+
+    .line 171
+    const/4 v1, 0x0
+
+    iput-object v1, v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    .line 173
+    :cond_19
+    invoke-static {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->getContainers(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
 
     move-result-object p0
 
-    check-cast p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
+    invoke-static {p0, v0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->clearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
 
-    .line 115
-    if-eqz p0, :cond_19
-
-    iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    if-eqz v0, :cond_19
-
-    .line 116
-    iget-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    invoke-virtual {v0}, Landroid/animation/ValueAnimator;->cancel()V
-
-    .line 117
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    .line 119
-    :cond_19
+    .line 175
+    :cond_20
     return-void
 .end method
 
 .method public static onGeometryChanged(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
     .registers 8
 
-    .line 81
+    .line 129
     if-nez p0, :cond_3
 
     return-void
 
-    .line 82
+    .line 130
     :cond_3
     const/4 v5, 0x0
 
@@ -2853,19 +3255,19 @@
 
     invoke-static/range {v0 .. v6}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    .line 83
+    .line 131
     return-void
 .end method
 
 .method public static onImmediateUpdate(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
     .registers 16
 
-    .line 62
+    .line 110
     if-nez p0, :cond_3
 
     return-void
 
-    .line 63
+    .line 111
     :cond_3
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
 
@@ -2877,7 +3279,7 @@
 
     if-nez v0, :cond_18
 
-    .line 64
+    .line 112
     const/4 v6, 0x1
 
     const/4 v7, 0x0
@@ -2894,10 +3296,10 @@
 
     invoke-static/range {v1 .. v7}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    .line 65
+    .line 113
     return-void
 
-    .line 67
+    .line 115
     :cond_18
     move-object v1, p0
 
@@ -2913,7 +3315,7 @@
 
     if-eqz p0, :cond_33
 
-    .line 68
+    .line 116
     invoke-virtual {v1}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getWidth()I
 
     move-result p0
@@ -2936,7 +3338,7 @@
     :goto_34
     move v9, p0
 
-    .line 69
+    .line 117
     const/4 v13, 0x0
 
     const/4 v14, 0x0
@@ -2951,19 +3353,19 @@
 
     invoke-static/range {v8 .. v14}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    .line 70
+    .line 118
     return-void
 .end method
 
 .method public static onLayout(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;)V
     .registers 9
 
-    .line 73
+    .line 121
     if-nez p0, :cond_3
 
     return-void
 
-    .line 74
+    .line 122
     :cond_3
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
 
@@ -2983,10 +3385,10 @@
 
     if-nez v0, :cond_16
 
-    .line 75
+    .line 123
     return-void
 
-    .line 77
+    .line 125
     :cond_16
     const/4 v6, 0x0
 
@@ -3004,43 +3406,43 @@
 
     invoke-static/range {v1 .. v7}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    .line 78
+    .line 126
     return-void
 .end method
 
 .method public static onRefreshTimeText(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;Lcom/oplus/keyguard/clock/digital/ui/pipeline/RenderPipelineContext;Lcom/oplus/keyguard/clock/digital/domain/state/SingleClockViewState;Lcom/oplus/keyguard/clock/digital/domain/state/SingleClockViewState;)V
     .registers 13
 
-    .line 97
+    .line 145
     if-nez p0, :cond_3
 
     return-void
 
-    .line 98
+    .line 146
     :cond_3
     nop
 
-    .line 99
+    .line 147
     const/4 v0, 0x0
 
     if-eqz p1, :cond_12
 
-    .line 100
+    .line 148
     invoke-virtual {p1}, Lcom/oplus/keyguard/clock/digital/ui/pipeline/RenderPipelineContext;->getToState()Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;
 
     move-result-object p1
 
-    .line 101
+    .line 149
     if-eqz p1, :cond_12
 
-    .line 102
+    .line 150
     invoke-virtual {p1}, Lcom/oplus/keyguard/clock/digital/domain/state/ClockViewRootState;->isOneShotAnim()Z
 
     move-result p1
 
     goto :goto_13
 
-    .line 105
+    .line 153
     :cond_12
     move p1, v0
 
@@ -3051,7 +3453,7 @@
 
     if-eqz p3, :cond_26
 
-    .line 106
+    .line 154
     invoke-virtual {p2}, Lcom/oplus/keyguard/clock/digital/domain/state/SingleClockViewState;->getTime()J
 
     move-result-wide v2
@@ -3071,7 +3473,7 @@
     :cond_26
     move v4, v0
 
-    .line 107
+    .line 155
     :goto_27
     if-nez p1, :cond_43
 
@@ -3087,7 +3489,7 @@
 
     if-eqz p1, :cond_43
 
-    .line 108
+    .line 156
     invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getWidth()I
 
     move-result p1
@@ -3107,7 +3509,7 @@
     :cond_43
     move v3, v0
 
-    .line 109
+    .line 157
     :goto_44
     const/4 v7, 0x0
 
@@ -3121,14 +3523,14 @@
 
     invoke-static/range {v2 .. v8}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    .line 110
+    .line 158
     return-void
 .end method
 
 .method public static onTransitionCancel(Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;Z)V
     .registers 7
 
-    .line 196
+    .line 244
     const/4 v0, 0x0
 
     if-eqz p0, :cond_8
@@ -3142,7 +3544,7 @@
     :cond_8
     move-object p0, v0
 
-    .line 197
+    .line 245
     :goto_9
     if-eqz p1, :cond_f
 
@@ -3150,11 +3552,11 @@
 
     move-result-object v0
 
-    .line 198
+    .line 246
     :cond_f
     sget-object p1, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    .line 199
+    .line 247
     invoke-static {p0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
     move-result v1
@@ -3179,7 +3581,7 @@
 
     move-result-object v1
 
-    .line 198
+    .line 246
     const-string v2, "txCancel: from=%x to=%x active=%b"
 
     invoke-static {p1, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
@@ -3190,24 +3592,24 @@
 
     invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 200
+    .line 248
     xor-int/lit8 p1, p2, 0x1
 
     const/4 v1, -0x1
 
     invoke-static {p0, v1, p1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->bumpFreeze(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;IZ)V
 
-    .line 201
+    .line 249
     if-eqz v0, :cond_43
 
     if-eq v0, p0, :cond_43
 
-    .line 202
+    .line 250
     xor-int/lit8 p0, p2, 0x1
 
     invoke-static {v0, v1, p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->bumpFreeze(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;IZ)V
 
-    .line 204
+    .line 252
     :cond_43
     return-void
 .end method
@@ -3215,7 +3617,7 @@
 .method public static onTransitionEnd(Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;)V
     .registers 5
 
-    .line 178
+    .line 233
     const/4 v0, 0x0
 
     if-eqz p0, :cond_8
@@ -3229,7 +3631,7 @@
     :cond_8
     move-object p0, v0
 
-    .line 179
+    .line 234
     :goto_9
     if-eqz p1, :cond_f
 
@@ -3237,11 +3639,11 @@
 
     move-result-object v0
 
-    .line 180
+    .line 235
     :cond_f
     sget-object p1, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    .line 181
+    .line 236
     invoke-static {p0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
     move-result v1
@@ -3262,7 +3664,7 @@
 
     move-result-object v1
 
-    .line 180
+    .line 235
     const-string v2, "txEnd: from=%x to=%x"
 
     invoke-static {p1, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
@@ -3273,22 +3675,22 @@
 
     invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 182
+    .line 237
     const/4 p1, -0x1
 
     const/4 v1, 0x1
 
     invoke-static {p0, p1, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->bumpFreeze(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;IZ)V
 
-    .line 183
+    .line 238
     if-eqz v0, :cond_3c
 
     if-eq v0, p0, :cond_3c
 
-    .line 184
+    .line 239
     invoke-static {v0, p1, v1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->bumpFreeze(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;IZ)V
 
-    .line 186
+    .line 241
     :cond_3c
     return-void
 .end method
@@ -3296,7 +3698,7 @@
 .method public static onTransitionStart(Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;Lcom/oplus/keyguard/clock/digital/ui/view/SingleClockView;)V
     .registers 5
 
-    .line 163
+    .line 222
     const/4 v0, 0x0
 
     if-eqz p0, :cond_8
@@ -3310,7 +3712,7 @@
     :cond_8
     move-object p0, v0
 
-    .line 164
+    .line 223
     :goto_9
     if-eqz p1, :cond_f
 
@@ -3318,11 +3720,11 @@
 
     move-result-object v0
 
-    .line 165
+    .line 224
     :cond_f
     sget-object p1, Ljava/util/Locale;->US:Ljava/util/Locale;
 
-    .line 166
+    .line 225
     invoke-static {p0}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
     move-result v1
@@ -3343,7 +3745,7 @@
 
     move-result-object v1
 
-    .line 165
+    .line 224
     const-string v2, "txStart: from=%x to=%x"
 
     invoke-static {p1, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
@@ -3354,31 +3756,31 @@
 
     invoke-static {v1, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
-    .line 167
+    .line 226
     const/4 p1, 0x1
 
     invoke-static {p0, p1, p1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->bumpFreeze(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;IZ)V
 
-    .line 168
+    .line 227
     if-eqz v0, :cond_3b
 
     if-eq v0, p0, :cond_3b
 
-    .line 169
+    .line 228
     invoke-static {v0, p1, p1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->bumpFreeze(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;IZ)V
 
-    .line 171
+    .line 230
     :cond_3b
     return-void
 .end method
 
-.method private static startOrRetargetAnimator([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[F)V
+.method private static startOrRetargetToZeroAnimator([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[F)V
     .registers 8
 
-    .line 591
+    .line 669
     nop
 
-    .line 592
+    .line 670
     const/4 v0, 0x0
 
     move v1, v0
@@ -3386,16 +3788,10 @@
     :goto_3
     const/4 v2, 0x5
 
-    if-ge v1, v2, :cond_1d
+    if-ge v1, v2, :cond_18
 
-    .line 593
-    iget-object v3, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
-
-    aget v3, v3, v1
-
-    aget v4, p2, v1
-
-    sub-float/2addr v3, v4
+    .line 671
+    aget v3, p2, v1
 
     invoke-static {v3}, Ljava/lang/Math;->abs(F)F
 
@@ -3405,164 +3801,152 @@
 
     cmpl-float v3, v3, v4
 
-    if-lez v3, :cond_1a
+    if-lez v3, :cond_15
 
-    .line 594
+    .line 672
     nop
 
-    .line 595
-    move v1, v0
+    .line 673
+    const/4 v1, 0x1
 
-    goto :goto_1e
+    goto :goto_19
 
-    .line 592
-    :cond_1a
+    .line 670
+    :cond_15
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_3
 
-    :cond_1d
-    const/4 v1, 0x1
+    :cond_18
+    move v1, v0
 
-    .line 598
-    :goto_1e
-    if-eqz v1, :cond_42
+    .line 676
+    :goto_19
+    const/4 v3, 0x0
 
-    invoke-static {p1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isAnimActive(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)Z
+    if-nez v1, :cond_2b
 
-    move-result v1
+    .line 677
+    iget-object p2, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    if-nez v1, :cond_42
+    if-eqz p2, :cond_27
 
-    .line 599
+    .line 678
+    iget-object p2, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    invoke-virtual {p2}, Landroid/animation/ValueAnimator;->cancel()V
+
+    .line 679
+    iput-object v3, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    .line 681
+    :cond_27
+    invoke-static {p0, p1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->clearContainerTx([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
+
+    .line 682
+    return-void
+
+    .line 684
+    :cond_2b
+    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    if-eqz v1, :cond_36
+
+    .line 685
+    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
+
+    .line 686
+    iput-object v3, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
+
+    .line 688
+    :cond_36
     nop
 
-    :goto_27
-    if-ge v0, v2, :cond_3e
+    :goto_37
+    if-ge v0, v2, :cond_53
 
-    .line 600
+    .line 689
+    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
+
+    aget v3, p2, v0
+
+    aput v3, v1, v0
+
+    .line 690
     iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
 
     aget v3, p2, v0
 
     aput v3, v1, v0
 
-    .line 601
-    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
+    .line 691
+    aget-object v1, p0, v0
+
+    if-eqz v1, :cond_50
+
+    .line 692
+    aget-object v1, p0, v0
 
     aget v3, p2, v0
 
-    aput v3, v1, v0
+    invoke-virtual {v1, v3}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->setTranslationX(F)V
 
-    .line 602
-    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->endTx:[F
-
-    aget v3, p2, v0
-
-    aput v3, v1, v0
-
-    .line 599
+    .line 688
+    :cond_50
     add-int/lit8 v0, v0, 0x1
 
-    goto :goto_27
+    goto :goto_37
 
-    .line 604
-    :cond_3e
-    invoke-static {p0, p2}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyTxArray([Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;[F)V
-
-    .line 605
-    return-void
-
-    .line 607
-    :cond_42
-    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    if-eqz v1, :cond_4e
-
-    .line 608
-    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    invoke-virtual {v1}, Landroid/animation/ValueAnimator;->cancel()V
-
-    .line 609
-    const/4 v1, 0x0
-
-    iput-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
-
-    .line 611
-    :cond_4e
-    nop
-
-    :goto_4f
-    if-ge v0, v2, :cond_62
-
-    .line 612
-    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->startTx:[F
-
-    iget-object v3, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->curTx:[F
-
-    aget v3, v3, v0
-
-    aput v3, v1, v0
-
-    .line 613
-    iget-object v1, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->endTx:[F
-
-    aget v3, p2, v0
-
-    aput v3, v1, v0
-
-    .line 611
-    add-int/lit8 v0, v0, 0x1
-
-    goto :goto_4f
-
-    .line 615
-    :cond_62
+    .line 695
+    :cond_53
     const/4 p2, 0x2
 
     new-array p2, p2, [F
 
-    fill-array-data p2, :array_8c
+    fill-array-data p2, :array_7e
 
     invoke-static {p2}, Landroid/animation/ValueAnimator;->ofFloat([F)Landroid/animation/ValueAnimator;
 
     move-result-object p2
 
-    .line 616
+    .line 696
     const-wide/16 v0, 0x168
 
     invoke-virtual {p2, v0, v1}, Landroid/animation/ValueAnimator;->setDuration(J)Landroid/animation/ValueAnimator;
 
-    .line 617
+    .line 697
     sget-object v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->EASE_OUT:Landroid/view/animation/PathInterpolator;
 
     invoke-virtual {p2, v0}, Landroid/animation/ValueAnimator;->setInterpolator(Landroid/animation/TimeInterpolator;)V
 
-    .line 618
+    .line 698
     new-instance v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;
 
     invoke-direct {v0, p1, p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$1;-><init>(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)V
 
     invoke-virtual {p2, v0}, Landroid/animation/ValueAnimator;->addUpdateListener(Landroid/animation/ValueAnimator$AnimatorUpdateListener;)V
 
-    .line 632
-    new-instance p0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$2;
+    .line 712
+    new-instance v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$2;
 
-    invoke-direct {p0, p1}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$2;-><init>(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;)V
+    invoke-direct {v0, p1, p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$2;-><init>(Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;[Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)V
 
-    invoke-virtual {p2, p0}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
+    invoke-virtual {p2, v0}, Landroid/animation/ValueAnimator;->addListener(Landroid/animation/Animator$AnimatorListener;)V
 
-    .line 647
+    .line 728
     iput-object p2, p1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->animator:Landroid/animation/ValueAnimator;
 
-    .line 648
+    .line 729
     invoke-virtual {p2}, Landroid/animation/ValueAnimator;->start()V
 
-    .line 649
+    .line 730
     return-void
 
-    :array_8c
+    nop
+
+    :array_7e
     .array-data 4
         0x0
         0x3f800000    # 1.0f
@@ -3570,9 +3954,9 @@
 .end method
 
 .method public static syncForSnapshotAndGetOffsetX(Landroid/view/View;)F
-    .registers 10
+    .registers 13
 
-    .line 130
+    .line 186
     instance-of v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
 
     const/4 v1, 0x0
@@ -3581,103 +3965,92 @@
 
     return v1
 
-    .line 131
+    .line 187
     :cond_6
-    invoke-virtual {p0}, Landroid/view/View;->getParent()Landroid/view/ViewParent;
+    check-cast p0, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;
 
-    move-result-object p0
+    .line 188
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getParent()Landroid/view/ViewParent;
 
-    .line 132
-    instance-of v0, p0, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+    move-result-object v0
 
-    if-nez v0, :cond_f
+    .line 189
+    instance-of v2, v0, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+
+    if-nez v2, :cond_11
 
     return v1
 
-    .line 133
-    :cond_f
-    check-cast p0, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+    .line 190
+    :cond_11
+    check-cast v0, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
 
-    .line 134
-    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getParent()Landroid/view/ViewParent;
+    .line 191
+    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getParent()Landroid/view/ViewParent;
 
-    move-result-object v0
+    move-result-object v1
 
-    .line 135
-    instance-of v1, v0, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;
+    .line 192
+    instance-of v2, v1, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;
 
-    if-eqz v1, :cond_85
+    if-eqz v2, :cond_af
 
-    .line 136
-    move-object v2, v0
+    .line 193
+    move-object v3, v1
 
-    check-cast v2, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;
+    check-cast v3, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;
 
-    .line 137
-    sget-object v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
+    .line 194
+    sget-object v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
-    invoke-virtual {v0, v2}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+    invoke-virtual {v1, v3}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    move-result-object v0
+    move-result-object v1
 
-    check-cast v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
+    check-cast v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
-    .line 138
-    if-eqz v0, :cond_2c
+    .line 195
+    const/4 v2, 0x0
 
-    iget v1, v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
+    if-eqz v1, :cond_30
 
-    if-lez v1, :cond_2c
+    iget v4, v1, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->freezeCount:I
 
-    const/4 v1, 0x1
+    if-lez v4, :cond_30
 
-    goto :goto_2d
+    const/4 v4, 0x1
 
-    :cond_2c
-    const/4 v1, 0x0
+    move v10, v4
 
-    .line 139
-    :goto_2d
-    if-nez v1, :cond_4e
+    goto :goto_31
 
-    .line 140
-    invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
+    :cond_30
+    move v10, v2
 
-    move-result-object v3
+    .line 196
+    :goto_31
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getLeft()I
 
-    invoke-static {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isMiSansFamily(Ljava/lang/String;)Z
+    move-result v11
 
-    move-result v3
+    .line 197
+    if-nez v10, :cond_56
 
-    if-eqz v3, :cond_43
+    .line 198
+    invoke-virtual {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getConfigFamilyName()Ljava/lang/String;
 
-    .line 141
-    const/4 v7, 0x0
+    move-result-object v4
 
-    const/4 v8, 0x1
+    invoke-static {v4}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->isMiSansFamily(Ljava/lang/String;)Z
 
-    const/4 v3, 0x0
+    move-result v4
 
-    const/4 v4, 0x0
+    if-eqz v4, :cond_4b
 
-    const/4 v5, 0x0
+    .line 199
+    const/4 v8, 0x0
 
-    const/4 v6, 0x1
-
-    invoke-static/range {v2 .. v8}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
-
-    goto :goto_4e
-
-    .line 142
-    :cond_43
-    if-eqz v0, :cond_4e
-
-    .line 143
-    const/4 v7, 0x1
-
-    const/4 v8, 0x1
-
-    const/4 v3, 0x0
+    const/4 v9, 0x1
 
     const/4 v4, 0x0
 
@@ -3685,74 +4058,142 @@
 
     const/4 v6, 0x0
 
-    invoke-static/range {v2 .. v8}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
+    const/4 v7, 0x1
 
-    .line 146
-    :cond_4e
-    :goto_4e
-    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getTranslationX()F
+    invoke-static/range {v3 .. v9}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
 
-    move-result v0
+    goto :goto_56
 
-    .line 147
-    invoke-virtual {v2}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeMinutesFirstContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
+    .line 200
+    :cond_4b
+    if-eqz v1, :cond_56
 
-    move-result-object v3
+    .line 201
+    const/4 v8, 0x1
 
-    if-ne p0, v3, :cond_84
+    const/4 v9, 0x1
 
-    invoke-static {v0}, Ljava/lang/Math;->abs(F)F
+    const/4 v4, 0x0
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x0
+
+    invoke-static/range {v3 .. v9}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->applyInternal(Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;ZZZZZZ)V
+
+    .line 204
+    :cond_56
+    :goto_56
+    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeView;->getLeft()I
 
     move-result p0
 
-    const v3, 0x3dcccccd    # 0.1f
+    .line 205
+    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getTranslationX()F
 
-    cmpl-float p0, p0, v3
+    move-result v1
 
-    if-lez p0, :cond_84
+    .line 206
+    sub-int/2addr p0, v11
 
-    .line 148
-    sget-object p0, Ljava/util/Locale;->US:Ljava/util/Locale;
+    .line 207
+    invoke-virtual {v3}, Lcom/oplus/keyguard/clock/digital/ui/view/ClockTimeView;->getTimeMinutesFirstContainer()Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;
 
-    .line 149
-    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+    move-result-object v4
 
-    move-result-object v3
+    if-ne v0, v4, :cond_ac
 
-    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+    .line 208
+    sget-object v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->STATES:Ljava/util/WeakHashMap;
 
-    move-result-object v1
+    invoke-virtual {v0, v3}, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
-    invoke-static {v2}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
+    move-result-object v0
 
-    move-result v2
+    check-cast v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;
 
+    .line 209
+    if-eqz v0, :cond_74
+
+    iget-object v0, v0, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper$AnimState;->appliedDx:[I
+
+    const/4 v2, 0x3
+
+    aget v2, v0, v2
+
+    .line 210
+    :cond_74
+    if-nez v2, :cond_83
+
+    if-nez p0, :cond_83
+
+    invoke-static {v1}, Ljava/lang/Math;->abs(F)F
+
+    move-result v0
+
+    const v4, 0x3dcccccd    # 0.1f
+
+    cmpl-float v0, v0, v4
+
+    if-lez v0, :cond_ac
+
+    .line 211
+    :cond_83
+    sget-object v0, Ljava/util/Locale;->US:Ljava/util/Locale;
+
+    .line 213
     invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v2
 
-    filled-new-array {v3, v1, v2}, [Ljava/lang/Object;
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    move-result-object v1
+    move-result-object v4
 
-    .line 148
-    const-string v2, "snapM1: tx=%.1f frozen=%b ctv=%x"
+    invoke-static {v1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
 
-    invoke-static {p0, v2, v1}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    move-result-object v5
 
-    move-result-object p0
+    invoke-static {v10}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
 
-    const-string v1, "MiSansColonOneKerning"
+    move-result-object v6
 
-    invoke-static {v1, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-static {v3}, Ljava/lang/System;->identityHashCode(Ljava/lang/Object;)I
 
-    .line 151
-    :cond_84
-    return v0
+    move-result v3
 
-    .line 153
-    :cond_85
-    invoke-virtual {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getTranslationX()F
+    invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    filled-new-array {v2, v4, v5, v6, v3}, [Ljava/lang/Object;
+
+    move-result-object v2
+
+    .line 211
+    const-string v3, "snapM1: dx=%d delta=%d tx=%.1f frozen=%b ctv=%x"
+
+    invoke-static {v0, v3, v2}, Ljava/lang/String;->format(Ljava/util/Locale;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v2, "MiSansColonOneKerning"
+
+    invoke-static {v2, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 216
+    :cond_ac
+    int-to-float p0, p0
+
+    add-float/2addr p0, v1
+
+    return p0
+
+    .line 218
+    :cond_af
+    invoke-virtual {v0}, Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;->getTranslationX()F
 
     move-result p0
 

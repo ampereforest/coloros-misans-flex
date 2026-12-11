@@ -1,0 +1,16 @@
+--- a/classes2/com/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer.smali
++++ b/classes2/com/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer.smali
+@@ -239,3 +239,13 @@
+ 
+     return-void
+ .end method
++
++.method protected onLayout(ZIIII)V
++    .registers 6
++
++    invoke-super/range {p0 .. p5}, Lcom/oplus/keyguard/clock/digital/widget/MyCustomizedFrameLayout;->onLayout(ZIIII)V
++
++    invoke-static {p0}, Lcom/oplus/keyguard/clock/digital/ui/view/MiSansColonOneKerningHelper;->onContainerLayout(Lcom/oplus/keyguard/clock/digital/ui/view/DigitalTimeContainer;)V
++
++    return-void
++.end method
